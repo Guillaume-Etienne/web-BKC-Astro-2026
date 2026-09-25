@@ -34,7 +34,11 @@ const {
   photoCard, socialIcon,
 } = require('./lib.cjs');
 
-const URLS = urlsFor('en');
+// UTM (25/09/2026) : les 7 campagnes deja parties sont invisibles dans GA
+// (aucun trafic email/Brevo detecte -- tout retombe en "direct"). Cette
+// campagne est la premiere taguee, a saisir dans Brevo sous ce meme nom si
+// besoin de retrouver le lien entre les deux outils.
+const URLS = urlsFor('en', 'kite-schools-en-2026-09');
 
 const OUT = path.join(__dirname, 'mailing-kite-schools-en.html');
 

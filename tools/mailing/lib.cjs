@@ -105,10 +105,40 @@ const URLS_BY_LANG = {
 // Les slugs viennent de src/i18n/pages.js : en cas de changement de route,
 // c'est la-bas la source de verite, a repercuter ici a la main (le generateur
 // est en CommonJS, pages.js en ESM).
-function urlsFor(lang) {
+//
+// UTM (ajoute le 25/09/2026) : sans ca, un clic depuis le mail est invisible
+// dans GA -- il retombe dans "(direct) / (none)", indiscernable du trafic
+// normal (diagnostic du 25/09 sur les 7 campagnes deja parties, voir memoire
+// bilan-brevo-campagnes-2026-09). Passer un 2e argument "campaign" pour taguer
+// les liens ; sans lui, urlsFor() rend les URL nues comme avant (les mails
+// deja envoyes ne changent pas au re-generateur). Uniquement sur les URL DU
+// SITE (home/ambass/centre/activites/contact) : YouTube/WhatsApp/Maps/FB/IG
+// ne remontent dans aucun GA a nous. utm_content = la cle du lien (ambass,
+// activites, ...) : ca donne, par lien, ce que linksStats de l'API Brevo ne
+// rend pas (toujours a 0, voir meme memoire).
+function withUtm(url, params) {
+  const u = new URL(url);
+  Object.keys(params).forEach(function (k) {
+    if (params[k]) u.searchParams.set(k, params[k]);
+  });
+  return u.toString();
+}
+
+function urlsFor(lang, campaign) {
   const byLang = URLS_BY_LANG[lang];
   if (!byLang) throw new Error('urlsFor : langue inconnue "' + lang + '"');
-  return Object.assign({}, byLang, URLS_COMMON);
+  const merged = Object.assign({}, byLang, URLS_COMMON);
+  if (!campaign) return merged;
+  const out = Object.assign({}, merged);
+  Object.keys(byLang).forEach(function (key) {
+    out[key] = withUtm(merged[key], {
+      utm_source: 'brevo',
+      utm_medium: 'email',
+      utm_campaign: campaign,
+      utm_content: key,
+    });
+  });
+  return out;
 }
 
 const URLS = urlsFor('fr');
