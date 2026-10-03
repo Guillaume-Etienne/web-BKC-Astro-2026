@@ -32,7 +32,9 @@
     flex-direction: column;
     & video {
         width: 100%;
-        max-height: 45vh;
+        // Mobile : video basse pour que le CTA du hero reste dans le premier
+        // ecran (mesure GA4 sept. 2026 : 37 % d'engagement sur la LP FR).
+        max-height: 26vh;
         object-fit: cover;
         margin: 0;
         box-shadow: none;
@@ -40,10 +42,13 @@
 }
 
 .lp-hero-texte {
-    padding: $space-xl $space-md $space-2xl;
+    padding: $space-md $space-md $space-xl;
     text-align: center;
     & h1 {
-        margin-bottom: $space-md;
+        margin-bottom: $space-sm;
+        // Titre long (copywriting Chris) : on reduit la taille, pas les mots.
+        font-size: clamp(1.35rem, 5.6vw, 1.7rem);
+        line-height: 1.2;
     }
 }
 
@@ -58,8 +63,8 @@
 
 .lp-accroche {
     max-width: 62ch;
-    margin: 0 auto $space-lg;
-    font-size: $fs-md;
+    margin: 0 auto $space-md;
+    font-size: 1rem;
     line-height: $lh-normal;
     color: $colorgreytext1;
 }
@@ -430,6 +435,24 @@ body.lp footer {
 
 // ─── RESPONSIVE ──────────────────────────────────────────────
 @media screen and (min-width: $bp-md) {
+    .lp-hero video {
+        max-height: 45vh;
+    }
+
+    .lp-hero-texte {
+        padding: $space-xl $space-md $space-2xl;
+        & h1 {
+            margin-bottom: $space-md;
+            font-size: $fs-3xl;
+            line-height: inherit;
+        }
+    }
+
+    .lp-accroche {
+        margin-bottom: $space-lg;
+        font-size: $fs-md;
+    }
+
     .lp-chiffres {
         grid-template-columns: repeat(4, 1fr);
     }
