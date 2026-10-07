@@ -9,7 +9,10 @@ RewriteRule ^(.*)$ https://www.bilenekite.com/$1 [R=301,L]
 # RedirectMatch (ancré sur $) et non Redirect : ce dernier fait du préfixe-match et
 # concatène le reste de l'URL à la cible → la forme avec slash final produisait un
 # double slash (".../mozambique//"). Le "/?$" absorbe les deux formes en un seul 301.
-RedirectMatch 301 ^/fr/la-faq-pour-bilene-au-mozambique/?$ https://www.bilenekite.com/fr/La-pr%C3%A9paration-de-votre-voyage-a-bilene-au-mozambique/
+# FR : RewriteRule [NE] et non RedirectMatch, car RedirectMatch ré-encode le "%" de
+# la cible ("é" = %C3%A9 → %25C3%25A9) et envoyait sur une 404 (constaté le 07/10/2026).
+# NE = ne pas ré-encoder. Règle valable pour toute cible contenant un accent.
+RewriteRule ^fr/la-faq-pour-bilene-au-mozambique/?$ https://www.bilenekite.com/fr/La-pr\%C3\%A9paration-de-votre-voyage-a-bilene-au-mozambique/ [R=301,NE,L]
 RedirectMatch 301 ^/en/faq-bilene-mozambique/?$ https://www.bilenekite.com/en/prepare-your-trip-to-bilene-mozambique/
 RedirectMatch 301 ^/es/faq-bilene-mozambique/?$ https://www.bilenekite.com/es/preparar-tu-viaje-a-bilene-mozambique/
 
