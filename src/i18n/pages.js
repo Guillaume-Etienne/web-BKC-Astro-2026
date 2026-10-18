@@ -62,6 +62,7 @@ export const PAGES = {
   // La vidéo intégrée n'existe qu'en français : les 3 langues pointent volontairement
   // vers le même reel en attendant les versions traduites.
   blogSpotVideo:    { fr: '/fr/blog/le-spot-en-video/',                en: '/en/blog/the-spot-on-video/',        es: '/es/blog/el-spot-en-video/' },
+  blogSpotSecret:   { fr: '/fr/blog/le-spot-secret/',                  en: '/en/blog/the-secret-spot/',          es: '/es/blog/el-spot-secreto/' },
 };
 
 // Helper : renvoie l'entrée de routes d'une page (ou {} si inconnue).
