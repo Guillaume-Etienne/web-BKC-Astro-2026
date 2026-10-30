@@ -52,6 +52,10 @@ const MESSAGES = {
   },
   camp: {
     fr: 'Bonjour ! Je viens de votre page kite camp, j’aimerais réserver une place.',
+    en: 'Hello! I’m coming from your kite camp page, I’d like to book a place.',
+    es: '¡Hola! Vengo de vuestra página del kite camp, me gustaría reservar una plaza.',
+    de: 'Hallo! Ich komme von eurer Kitecamp-Seite und würde gern einen Platz buchen.',
+    pl: 'Dzień dobry! Piszę z Waszej strony o obozie kite – chcę zarezerwować miejsce.',
   },
   home: DEFAULT,
   ambassador: {
