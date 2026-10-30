@@ -69,11 +69,17 @@ export function businessJsonLd(lang = 'fr') {
       bestRating: '5',
       worstRating: '1',
     },
-    // Saison d'ouverture : septembre → mars.
+    // Saison d'ouverture : mi-septembre → mi-mars, fermé du 17/12 au 07/01
+    // (a decaler chaque annee).
     openingHoursSpecification: [{
       '@type': 'OpeningHoursSpecification',
-      validFrom: '2025-09-01',
-      validThrough: '2026-03-31',
+      validFrom: '2026-09-15',
+      validThrough: '2026-12-16',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    }, {
+      '@type': 'OpeningHoursSpecification',
+      validFrom: '2027-01-08',
+      validThrough: '2027-03-15',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     }],
     sameAs: SAMEAS,
