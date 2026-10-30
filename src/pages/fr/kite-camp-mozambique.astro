@@ -1,0 +1,263 @@
+---
+// ============================================================================
+//  KITE CAMP — page SEO (indexee), cle "camp" dans src/i18n/pages.js
+// ----------------------------------------------------------------------------
+//  Meme offre que les packages 8 j / 7 nuits de la page prix, presentee comme
+//  un camp : on vend une PLACE. Le logement (maison, bungalow ou San Martinho
+//  selon les dates) se partage entre
+//  participants, JAMAIS les chambres entre inconnus (decision Guillaume
+//  30/10/2026) : le prix affiche suppose 2 personnes par chambre, un solo
+//  paie donc un supplement chambre seule.
+//  Reprend les classes .lp- de _landing.scss (body.lp) : aucun style propre.
+// ============================================================================
+import Menu from '../../components/Menu.astro';
+import Footer from '../../components/Footer.astro';
+import Analytics from '../../components/Analytics.astro';
+import Seo from '../../components/Seo.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
+import Reviews from '../../components/Reviews.astro';
+import { businessJsonLd, faqJsonLd } from '../../i18n/jsonld.js';
+import { enquiryFormUrl } from '../../i18n/enquiryForm.js';
+import '../../sass/general.scss';
+
+// Prix des packages de la page prix (base 2 par chambre) + chambre pour soi.
+// Estimation 30/10/2026 basee sur les maisons (le logement peut aussi etre un
+// bungalow ou le San Martinho) : chambre standard = 50 EUR/nuit seul,
+// contre 25 EUR/nuit a deux (maison 100 EUR / 4) -> +25 EUR x 7 nuits = +175.
+// La chambre vue mer (70 EUR/nuit) couterait +140 de plus : "sur demande".
+const supplementSolo = 175;
+const formules = [
+  { nom: 'Camp Découverte', pour: 'Vous débutez', duo: 645,
+    inclus: ['10 h de cours en petit groupe, moniteur diplômé', 'Transferts aéroport', 'Logement à deux pas du spot', '5 h de location SUP'] },
+  { nom: 'Camp Progression', pour: 'Vous naviguez et vous voulez passer un cap', duo: 680, phare: true,
+    inclus: ['Une semaine de coaching', 'Transferts aéroport', 'Logement à deux pas du spot', '5 h de SUP + 1 trip Speed Spot'] },
+  { nom: 'Camp Riders', pour: 'Vous êtes autonome, vous voulez juste naviguer', duo: 415,
+    inclus: ['Storage et beach-boy', 'Transferts aéroport', 'Logement à deux pas du spot', '5 h de SUP + 1 trip Speed Spot'] },
+];
+
+const faqItems = [
+  { q: `Je viens seul, je ne vais pas me retrouver isolé ?`, a: `C'est tout l'inverse : vous logez avec d'autres kiteurs du camp, vous naviguez ensemble et les soirées se passent au beach bar ou autour d'un barbecue. Vous avez votre propre chambre, on ne la partage jamais avec un inconnu.` },
+  { q: `Quand est-ce que je peux arriver ?`, a: `Le jour que vous voulez, de mi-septembre à mi-mars (fermé pendant les fêtes, du 17 décembre au 7 janvier). Pas de date de départ imposée : on vous intègre au groupe déjà sur place.` },
+  { q: `Et les repas ?`, a: `Ils ne sont pas compris. Le restaurant et le beach bar sont sur le spot, les maisons ont une cuisine équipée et un barbecue si vous y logez, et il y a des petits restaurants locaux autour. Comptez 5 à 10 € pour un petit-déjeuner, 10 à 15 € pour un repas.` },
+  { q: `Je débute, c'est jouable ?`, a: `C'est l'endroit idéal : un mètre de fond, eau chaude, ni vague ni courant. Les cours se font en petit groupe, avec un moniteur diplômé à la radio.` },
+  { q: `Comment on arrive ?`, a: `Vol jusqu'à Maputo, puis environ 3 h de route : le transfert est compris dans le camp. L'arrivée en Cessna est aussi possible.` },
+  { q: `Et le visa ?`, a: `Une autorisation en ligne (ETA), environ 48 $, à demander plusieurs semaines avant le départ. On vous envoie la lettre d'hébergement.` },
+];
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+    <Seo
+        page="camp"
+        lang="fr"
+        title="Kite camp au Mozambique : venez seul, repartez avec une bande | Bilene"
+        description="Un kite camp toute la saison sur une lagune sans vague ni marée. Logés ensemble à deux pas du spot, cours ou coaching, 12 kiters maximum. 8 jours dès 590 €, votre chambre comprise."
+        image="/images/1-spot/2.webp">
+        <script type="application/ld+json" set:html={JSON.stringify(businessJsonLd('fr'))} />
+        <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqItems))} />
+    </Seo>
+    <Analytics />
+</head>
+<body class="lp">
+
+    <Menu page="camp" />
+
+    <main>
+
+        <!-- ─── HERO ─────────────────────────────────────────── -->
+        <section class="lp-hero">
+            <video src="/images/miniHD-web.mp4" autoplay loop muted playsinline poster="/images/1-spot/9.webp">
+                Navigateur incompatible
+            </video>
+            <div class="lp-hero-texte">
+                <span class="lp-badge-saison">Arrivée le jour de votre choix</span>
+                <p class="lp-eyebrow">Kite camp · Lagune de Bilene, Mozambique</p>
+                <h1>Venez seul, repartez avec une bande</h1>
+                <p class="lp-accroche">
+                    Un kite camp toute la saison, sur un spot facile que personne ne connaît.
+                    <strong>Logés ensemble à deux pas du spot, chacun sa chambre.</strong>
+                </p>
+                <div class="lp-cta">
+                    <WhatsApp page="camp" lang="fr" label="Réserver ma place sur WhatsApp" />
+                    <a class="lp-btn-second" href="#lp-contact">Demander un devis</a>
+                </div>
+                <p class="lp-cta-note">Une vraie personne vous répond.</p>
+            </div>
+        </section>
+
+        <!-- ─── CHIFFRES ─────────────────────────────────────── -->
+        <section class="lp-chiffres">
+            <div><b>12</b><span>kiters sur l’eau, notre record</span></div>
+            <div><b>0</b><span>marée, vague ou courant</span></div>
+            <div><b>90 %</b><span>des jours navigables</span></div>
+            <div><b>5,0</b><span>sur 53 avis Google</span></div>
+        </section>
+
+        <!-- ─── LE CAMP ──────────────────────────────────────── -->
+        <section class="lp-inclus">
+            <h2>Comment marche le camp</h2>
+            <div class="lp-inclus-grid lp-inclus-grid--photos">
+                <div>
+                    <img src="/images/11-Accomodation/houses/1.jpg" alt="Une des maisons du camp, à deux pas de la plage" loading="lazy">
+                    <h3>Tous ensemble, chacun sa chambre</h3>
+                    <p>Maison, bungalow ou hôtel selon vos dates : vous logez avec les autres kiteurs du camp, chacun dans sa chambre.</p>
+                </div>
+                <div>
+                    <img src="/images/10-people/5.webp" alt="Arrivée sur la plage de Bilene avec le matériel" loading="lazy">
+                    <h3>Arrivée libre</h3>
+                    <p>Pas de date imposée : vous arrivez quand vous voulez, on vous intègre au groupe en place.</p>
+                </div>
+                <div>
+                    <img src="/images/2-center/3.webp" alt="La plage du centre et ses ailes de kite, face à la lagune" loading="lazy">
+                    <h3>Le spot à deux pas</h3>
+                    <p>Le centre est sur la plage du spot. Un beach-boy prépare et range votre matériel.</p>
+                </div>
+                <div>
+                    <img src="/images/10-people/2.webp" alt="Un groupe de kiteurs réunis sur la plage de Bilene" loading="lazy">
+                    <h3>La même passion</h3>
+                    <p>On navigue ensemble, on se donne des conseils, on refait les sessions le soir. Ça marche à chaque fois.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── UNE JOURNÉE AU CAMP ──────────────────────────── -->
+        <section class="lp-inclus">
+            <h2>Une journée au camp</h2>
+            <div class="lp-inclus-grid lp-inclus-grid--photos">
+                <div>
+                    <img src="/images/5-prices/sup.webp" alt="Balade en SUP dans la nature autour de la lagune" loading="lazy">
+                    <h3>Le matin</h3>
+                    <p>
+                        Pas encore de vent : place aux activités. SUP sur la lagune, snorkeling,
+                        sortie tortues, village de Macia…
+                        <a href="/fr/activites-a-bilene-sorties-visites-ballades-exploration/">Toutes les activités</a>
+                    </p>
+                </div>
+                <div>
+                    <img src="/images/5-prices/beachboy.webp" alt="Aile gréée sur la plage, prête pour la session" loading="lazy">
+                    <h3>Vers midi</h3>
+                    <p>Le vent thermique se lève, autour de 15 nœuds. On grée, le matériel est prêt.</p>
+                </div>
+                <div>
+                    <img src="/images/3-school/2.webp" alt="Cours de kite dans l’eau peu profonde de la lagune" loading="lazy">
+                    <h3>L’après-midi</h3>
+                    <p>Sessions sur l’eau plate, cours ou coaching selon votre formule. Moniteur à la radio.</p>
+                </div>
+                <div>
+                    <img src="/images/12-restaurants/groupe-soiree.webp" alt="Soirée entre kiteurs du camp à Bilene" loading="lazy">
+                    <h3>Le soir</h3>
+                    <p>
+                        Coucher de soleil au beach bar, puis barbecue entre kiteurs ou dîner dans un
+                        <a href="/fr/les-sorties-et-restaurants-a-bilene-au-mozambique/">petit restaurant local</a>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── PERSONNE SUR L'EAU ───────────────────────────── -->
+        <section class="lp-bloc">
+            <div class="lp-bloc-texte">
+                <h2>Un camp, pas une usine</h2>
+                <p>
+                    15 km de lagune turquoise. Notre record d’affluence : <strong>12 kiters
+                    en même temps</strong>. Assez pour avoir une bande, jamais assez pour se gêner.
+                </p>
+            </div>
+            <div class="lp-bloc-images">
+                <img src="/images/1-spot/2.webp" alt="La lagune turquoise de Bilene, déserte" loading="lazy">
+                <img src="/images/5-prices/superv.webp" alt="Kitesurfeuse devant la plage de Bilene" loading="lazy">
+            </div>
+        </section>
+
+        <!-- ─── FORMULES ─────────────────────────────────────── -->
+        <section class="lp-formules">
+            <h2>Choisissez votre camp : 8 jours, 7 nuits</h2>
+            <p class="lp-formules-note">
+                <strong>Prix indicatifs</strong> par personne, transferts et logement compris, hors vols et repas.
+                Chaque séjour se cale sur vos dates : contactez-nous pour un devis précis.
+            </p>
+            <!-- Bascule chambre seule / a deux : radios + CSS (_landing.scss), sans JS -->
+            <div class="lp-tarif">
+                <input type="radio" name="lp-tarif" id="lp-tarif-solo" class="lp-tarif-radio" checked>
+                <input type="radio" name="lp-tarif" id="lp-tarif-duo" class="lp-tarif-radio">
+                <div class="lp-tarif-choix">
+                    <label for="lp-tarif-solo">Une chambre pour moi</label>
+                    <label for="lp-tarif-duo">À deux dans la chambre</label>
+                </div>
+                <div class="lp-packs">
+                    {formules.map((f) => (
+                        <div class={f.phare ? 'lp-pack lp-pack--phare' : 'lp-pack'}>
+                            {f.phare && <span class="lp-pack-tag">Le plus demandé</span>}
+                            <h3>{f.nom}</h3>
+                            <p class="lp-pack-pour">{f.pour}</p>
+                            <ul>
+                                {f.inclus.map((item) => <li>{item}</li>)}
+                            </ul>
+                            <p class="lp-pack-prix">
+                                <span class="lp-prix-solo">{f.duo + supplementSolo} €</span>
+                                <span class="lp-prix-duo">{f.duo} €</span>
+                                <small>prix indicatif</small>
+                            </p>
+                        </div>
+                    ))}
+                </div>
+                <p class="lp-formules-note lp-tarif-detail lp-prix-solo">
+                    Votre propre chambre, en logeant avec les autres kiteurs du camp. Chambre vue mer possible, sur demande.
+                </p>
+                <p class="lp-formules-note lp-tarif-detail lp-prix-duo">
+                    Couple ou amis : vous partagez la même chambre.
+                </p>
+            </div>
+            <div class="lp-cta lp-cta--centre">
+                <WhatsApp page="camp" lang="fr" label="Combien pour mes dates ?" />
+                <a class="lp-btn-second" href="/fr/les-prix-bilene-kite-center/">Voir tous les tarifs</a>
+            </div>
+        </section>
+
+        <!-- ─── AVIS ─────────────────────────────────────────── -->
+        <Reviews lang="fr" />
+
+        <!-- ─── QUESTIONS ────────────────────────────────────── -->
+        <section class="lp-faq">
+            <h2>Vos questions</h2>
+            <div class="lp-faq-list">
+                {faqItems.map(({ q, a }) => (
+                    <details>
+                        <summary>{q}</summary>
+                        <p>{a}</p>
+                    </details>
+                ))}
+            </div>
+        </section>
+
+        <!-- ─── CTA FINAL ────────────────────────────────────── -->
+        <section class="lp-final">
+            <h2>Vos dates, votre niveau : on vous garde une place</h2>
+            <div class="lp-cta lp-cta--centre">
+                <WhatsApp page="camp" lang="fr" label="Écrire sur WhatsApp" />
+            </div>
+            <div class="lp-form-card" id="lp-contact">
+                <p class="lp-form-note">Ou écrivez-nous ici.</p>
+                <iframe
+                    id="bkc-enquiry"
+                    data-page-key="camp"
+                    title="Formulaire de contact du Bilene Kite Center"
+                    src={enquiryFormUrl('fr')}
+                    style="width:100%;border:0;display:block;height:560px"
+                    loading="lazy"></iframe>
+            </div>
+            <p class="lp-sortie">
+                Envie d’en voir plus ? <a href="/fr/le-spot-de-bilene-au-mozambique/">Découvrir le spot</a>
+            </p>
+        </section>
+
+    </main>
+
+    <WhatsApp page="camp" lang="fr" variant="bubble" />
+    <Footer />
+</body>
+</html>

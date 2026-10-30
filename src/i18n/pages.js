@@ -52,7 +52,9 @@ export const PAGES = {
   restaurants: { fr: '/fr/les-sorties-et-restaurants-a-bilene-au-mozambique/',         en: '/en/restaurants-and-dining-in-bilene-mozambique/', es: '/es/restaurantes-y-salidas-en-bilene-mozambique/' },
   info:        { fr: '/fr/infos-mozambique/',                                          en: '/en/information-mozambique/',                      es: '/es/informaciones-mozambique/' },
   prepare:     { fr: '/fr/La-préparation-de-votre-voyage-a-bilene-au-mozambique/',     en: '/en/prepare-your-trip-to-bilene-mozambique/',      es: '/es/preparar-tu-viaje-a-bilene-mozambique/' },
-  legal:       { fr: '/fr/mentions-légales/',                                          en: '/en/legal-notice/' /* es: à créer */ },
+  // EN/ES a ajouter quand les traductions existeront.
+  camp:        { fr: '/fr/kite-camp-mozambique/' },
+  legal:       { fr: '/fr/mentions-légales/',                                         en: '/en/legal-notice/' /* es: à créer */ },
 
   // Blog : une entrée par article (clé stable, indépendante du slug par langue).
   blog:         { fr: '/fr/blog/',          en: '/en/blog/',          es: '/es/blog/' },

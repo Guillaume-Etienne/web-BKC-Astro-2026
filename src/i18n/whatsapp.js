@@ -50,6 +50,9 @@ const MESSAGES = {
     en: 'Hello! I’m interested in a kite trip in Mozambique.',
     es: '¡Hola! Me interesa un kite trip en Mozambique.',
   },
+  camp: {
+    fr: 'Bonjour ! Je viens de votre page kite camp, j’aimerais réserver une place.',
+  },
   home: DEFAULT,
   ambassador: {
     fr: 'Bonjour ! Je suis intéressé(e) par le Programme Ambassadeurs de Bilene Kite Center.',

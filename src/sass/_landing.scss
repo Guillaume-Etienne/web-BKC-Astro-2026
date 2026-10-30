@@ -227,6 +227,20 @@
     }
 }
 
+// Variante avec photo en tete de carte (page kite camp) : l'image deborde
+// sur le padding de la carte pour toucher les bords.
+.lp-inclus-grid--photos > div {
+    overflow: hidden;
+    & img {
+        display: block;
+        width: calc(100% + 2 * #{$space-lg});
+        max-width: none;
+        margin: (-$space-lg) (-$space-lg) $space-md;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+}
+
 // ─── FORMULES ────────────────────────────────────────────────
 .lp-formules {
     padding: $space-2xl $space-md;
@@ -308,6 +322,78 @@
     font-size: $fs-xl;
     line-height: 1;
     color: $color-ocean;
+}
+
+.lp-pack-prix small {
+    display: block;
+    margin-top: $space-2xs;
+    font-family: $font-body;
+    font-size: $fs-xs;
+    color: $color-muted;
+}
+
+// ─── BASCULE CHAMBRE SEULE / A DEUX (page kite camp) ─────────
+// Deux radios caches pilotent l'affichage des prix par selecteur
+// de freres (~) : aucun JS. Les radios doivent rester AVANT
+// .lp-tarif-choix et .lp-packs dans le HTML.
+.lp-tarif-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.lp-tarif-choix {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: $space-sm;
+    margin: 0 auto $space-lg;
+    & label {
+        padding: $space-sm $space-md;
+        font-size: $fs-sm;
+        font-weight: 600;
+        color: $color-ocean;
+        background: $color-surface;
+        border: 1px solid $color-ocean;
+        border-radius: $radius-full;
+        cursor: pointer;
+        transition: $transition-fast;
+    }
+}
+
+#lp-tarif-solo:checked ~ .lp-tarif-choix label[for="lp-tarif-solo"],
+#lp-tarif-duo:checked ~ .lp-tarif-choix label[for="lp-tarif-duo"] {
+    color: #fff;
+    background: $color-ocean;
+}
+
+#lp-tarif-solo:focus-visible ~ .lp-tarif-choix label[for="lp-tarif-solo"],
+#lp-tarif-duo:focus-visible ~ .lp-tarif-choix label[for="lp-tarif-duo"] {
+    outline: 2px solid $color-sky;
+    outline-offset: 2px;
+}
+
+.lp-tarif-detail {
+    margin-top: $space-md;
+    margin-bottom: 0;
+}
+
+.lp-tarif .lp-prix-duo {
+    display: none;
+}
+
+#lp-tarif-duo:checked ~ * .lp-prix-solo,
+#lp-tarif-duo:checked ~ .lp-prix-solo {
+    display: none;
+}
+
+#lp-tarif-duo:checked ~ * .lp-prix-duo,
+#lp-tarif-duo:checked ~ .lp-prix-duo {
+    display: inline;
+}
+
+#lp-tarif-duo:checked ~ .lp-tarif-detail.lp-prix-duo {
+    display: block;
 }
 
 // ─── QUESTIONS FREQUENTES ────────────────────────────────────
