@@ -25,3 +25,6 @@ RedirectMatch 301 ^/ES(/|/index\.html)?$ https://www.bilenekite.com/es/
 RedirectMatch 301 ^/en/kite-trip-in-mozambique\.html$ https://www.bilenekite.com/en/kite-trips-in-mozambique/
 RedirectMatch 301 ^/en/infomations-mozambique\.html$ https://www.bilenekite.com/en/information-mozambique/
 RedirectMatch 301 ^/en/gallery-pictures-video-bilene-kite-mozambique\.html$ https://www.bilenekite.com/en/gallery-pictures-videos-bilene-kite-mozambique/
+# Slug erroné (sans « bilene ») trouvé en 404 dans la Search Console le 26/11/2026 —
+# jamais généré par le site, vient d'un lien externe.
+RedirectMatch 301 ^/en/the-kitesurf-spot-in-mozambique/?$ https://www.bilenekite.com/en/the-kitesurf-spot-in-bilene-mozambique/
