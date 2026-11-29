@@ -402,6 +402,18 @@
     background: $colorsecondary;
 }
 
+// Lien discret sous la FAQ vers les comparatifs « où kiter en janvier… »
+.lp-faq-more {
+    max-width: 800px;
+    margin: $space-lg auto 0;
+    text-align: center;
+    color: $colorgreytext1;
+    & a {
+        color: $color-ocean;
+        font-weight: 600;
+    }
+}
+
 .lp-faq-list {
     max-width: 800px;
     margin: $space-xl auto 0;
