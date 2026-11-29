@@ -1335,18 +1335,28 @@ li img, .arrow {
 }
 
 // ─── PAGE SECRETE ────────────────────────────────────────────
-.secret {
+.flexi.secret {
     & a {
-        width: 300px;
+        width: 100%;
+        max-width: 320px;
         display: flex;
         align-items: center;
         justify-content: center;
+        padding: $space-lg $space-md;
+        text-align: center;
+        & h3 {
+            margin-bottom: 0;
+        }
     }
 }
 
 #mora {
-    max-width: 900px;
-    margin: $space-xl auto;
+    display: block;
+    width: calc(100% - #{$space-lg});
+    max-width: 640px;
+    margin: $space-lg auto;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-md;
 }
 
 // ─── VIMEO ───────────────────────────────────────────────────
