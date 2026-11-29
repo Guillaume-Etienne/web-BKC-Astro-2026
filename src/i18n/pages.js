@@ -68,6 +68,8 @@ export const PAGES = {
   blogSpotVideo:    { fr: '/fr/blog/le-spot-en-video/',                en: '/en/blog/the-spot-on-video/',        es: '/es/blog/el-spot-en-video/' },
   blogSpotSecret:   { fr: '/fr/blog/le-spot-secret/',                  en: '/en/blog/the-secret-spot/',          es: '/es/blog/el-spot-secreto/' },
   blogJanvier:      { fr: '/fr/blog/ou-kiter-en-janvier/',             en: '/en/blog/where-to-kitesurf-in-january/', es: '/es/blog/donde-hacer-kitesurf-en-enero/' },
+  blogFevrier:      { fr: '/fr/blog/ou-kiter-en-fevrier/',             en: '/en/blog/where-to-kitesurf-in-february/', es: '/es/blog/donde-hacer-kitesurf-en-febrero/' },
+  blogMars:         { fr: '/fr/blog/ou-kiter-en-mars/',                en: '/en/blog/where-to-kitesurf-in-march/',  es: '/es/blog/donde-hacer-kitesurf-en-marzo/' },
 };
 
 // Helper : renvoie l'entrée de routes d'une page (ou {} si inconnue).

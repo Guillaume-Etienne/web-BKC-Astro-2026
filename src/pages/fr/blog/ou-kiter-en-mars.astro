@@ -1,0 +1,215 @@
+---
+import Menu from '../../../components/Menu.astro';
+import Footer from '../../../components/Footer.astro';
+import Analytics from '../../../components/Analytics.astro';
+import Seo from '../../../components/Seo.astro';
+import { blogPostingJsonLd } from '../../../i18n/jsonld.js';
+import '../../../sass/general.scss';
+
+const titre = "Où kiter en mars ? 6 spots au chaud comparés";
+const description = "Vent, eau, plan d'eau, foule : 6 destinations kitesurf pour mars comparées honnêtement, du Cap-Vert à Dakhla, jusqu'à notre lagune de Bilène au Mozambique.";
+const image = '/images/blog/mars/kite-dunes.webp';
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+    <Seo page="blogMars" lang="fr" type="article" title={titre} description={description} image={image}>
+      <script type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd('blogMars', 'fr', {
+        headline: titre,
+        description,
+        image,
+        datePublished: '2026-11-29',
+      }))} />
+    </Seo>
+    <Analytics />
+</head>
+<body>
+    <Menu page="blogMars" />
+
+    <main>
+        <div class="blog-hero">
+            <img src={image} alt="Un kitesurfeur sur la lagune de Bilène, devant les dunes boisées">
+            <div class="blog-hero-overlay">
+                <span class="blog-date">Novembre 2026</span>
+                <h1>Où kiter en mars ? 6 spots au chaud comparés</h1>
+            </div>
+        </div>
+
+        <article class="blog-article">
+            <p>
+                Mars, c'est l'entre-deux : l'hiver traîne en Europe, certaines destinations finissent leur saison et d'autres la commencent. Il faut donc bien choisir, et parfois bien choisir ses dates dans le mois. Voici 6 destinations où l'on kite au chaud en mars, avec la force du vent, la température de l'eau, le plan d'eau et le monde qu'on y trouve. La nôtre en fait partie, on ne fait pas semblant d'être neutres, mais on compare honnêtement.
+            </p>
+
+            <h2>En résumé : où kiter en mars ?</h2>
+            <div class="blog-table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Spot</th><th>Vent en mars</th><th>Eau</th><th>Plan d'eau</th><th>Pour qui</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Bilène (Mozambique)</td><td>thermique, ~15 nœuds, jusqu'à mi-mars</td><td>chaude, shorty</td><td>lagune plate, on a pied</td><td>du débutant au confirmé, foil</td></tr>
+                        <tr><td>Cap-Vert (Sal)</td><td>alizés encore forts, 20-25 nœuds</td><td>~22 °C, combi 3/2</td><td>vagues et clapot</td><td>intermédiaires et confirmés</td></tr>
+                        <tr><td>Antilles (Guadeloupe, Martinique)</td><td>alizés réguliers, 15-20 nœuds</td><td>~26 °C</td><td>lagons derrière le récif</td><td>tous niveaux</td></tr>
+                        <tr><td>Égypte (mer Rouge)</td><td>la saison repart</td><td>~22 °C, combi</td><td>plat et clapot</td><td>tous niveaux</td></tr>
+                        <tr><td>Maroc (Dakhla)</td><td>le vent revient</td><td>~18 °C, combi 4/3</td><td>lagune plate et vagues</td><td>tous niveaux</td></tr>
+                        <tr><td>Afrique du Sud (Le Cap)</td><td>fin de saison, encore fort</td><td>froide, combi 4/3</td><td>vagues ; plat à Langebaan</td><td>confirmés</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>1. Bilène, Mozambique : la première quinzaine</h2>
+            <img src="/images/blog/mars/plage-camp.webp" alt="Kiteurs et bateaux sur une plage de la lagune de Bilène" class="blog-img" loading="lazy">
+            <p>
+                Notre saison va de mi-septembre à mi-mars : en mars, il faut donc viser la première quinzaine. C'est la fin de l'été austral, l'eau de la lagune est encore chaude et le thermique toujours là, autour de 15 nœuds, l'après-midi. Sur la saison, plus de 90 % des jours sont navigables, surtout avec un foil.
+            </p>
+            <p>
+                La lagune fait 15 km de long, à l'abri de l'océan : pas de vagues, pas de courant, une grande zone où l'on a pied pour apprendre, et le Speed Spot à l'embouchure pour les riders confirmés. Notre record : 12 kiters en même temps sur l'eau. On arrive par Maputo, puis 3 h de route (le transfert est compris dans notre <a href="/fr/kite-camp-mozambique/">kite camp</a>).
+            </p>
+
+            <h2>2. Cap-Vert (Sal, Boa Vista) : toujours du vent</h2>
+            <p>
+                Les alizés du Cap-Vert soufflent encore fort en mars, souvent entre 20 et 25 nœuds, et la saison continue jusqu'au printemps. À environ 6 h de vol, c'est la destination chaude la plus proche. L'eau est fraîche pour les tropiques, le plan d'eau est surtout fait de vagues et de clapot, et les spots connus sont fréquentés.
+            </p>
+
+            <h2>3. Antilles (Guadeloupe, Martinique) : la saison sèche</h2>
+            <p>
+                Mars tombe en plein « carême », la saison sèche des Antilles : alizés réguliers, souvent entre 15 et 20 nœuds, eau autour de 26 °C. Les lagons protégés par le récif, comme Saint-François en Guadeloupe ou Pointe Faula en Martinique, sont parfaits pour apprendre et progresser. C'est encore la haute saison, donc des prix élevés, mais un peu moins de monde qu'en février.
+            </p>
+
+            <h2>4. Égypte (mer Rouge) : la saison repart</h2>
+            <p>
+                Après l'hiver, le vent redevient plus régulier en mer Rouge à partir du printemps. L'eau remonte doucement, autour de 22 °C, et les journées sont agréables. Vols courts, centres bien équipés, lagunes plates : une bonne option pour un séjour court, combinaison à prévoir.
+            </p>
+
+            <h2>5. Maroc (Dakhla) : le vent revient</h2>
+            <p>
+                À Dakhla, le vent repart à la hausse au printemps. La grande lagune offre de l'eau plate sur des kilomètres et l'océan est tout proche pour les vagues. Mais l'Atlantique reste frais, autour de 18 °C : combinaison 4/3. Et Dakhla est devenu très fréquenté ; pour plus de calme, on t'en parlait dans notre article sur les <a href="/fr/blog/nouvelles-destinations-kitesurf/">nouvelles destinations kitesurf</a>.
+            </p>
+
+            <h2>6. Afrique du Sud (Le Cap) : la fin de saison</h2>
+            <p>
+                La saison du vent au Cap court de novembre à mars : en mars, on est donc en fin de saison, avec encore de bonnes journées de vent fort. L'eau reste froide (4/3 obligatoire) et les conditions sont surtout pour les riders confirmés. Pour l'eau plate, il faut monter à Langebaan, à 1 h 30 au nord.
+            </p>
+
+            <h2>Alors, on part où ?</h2>
+            <p>
+                Tu pars dans la première moitié du mois et tu veux de l'eau plate, chaude et presque personne : la lagune de Bilène. Plus tard dans le mois : les Antilles pour la chaleur, le Cap-Vert pour le vent, l'Égypte ou Dakhla si tu acceptes la combinaison. Chez nous, tu peux venir seul : dans notre <a href="/fr/kite-camp-mozambique/">kite camp</a>, tu es logé avec d'autres kiteurs, chacun sa chambre. Les tarifs sont sur la <a href="/fr/les-prix-bilene-kite-center/">page prix</a>, et tout le pratique dans notre <a href="/fr/La-préparation-de-votre-voyage-a-bilene-au-mozambique/">guide de préparation</a>.
+            </p>
+            <p>
+                À lire aussi : <a href="/fr/blog/ou-kiter-en-janvier/">où kiter en janvier</a> et <a href="/fr/blog/ou-kiter-en-fevrier/">où kiter en février</a>.
+            </p>
+
+            <a href="/fr/blog/" class="blog-back">&larr; Retour au blog</a>
+        </article>
+    </main>
+
+    <Footer />
+</body>
+</html>
+
+<style>
+    .blog-hero {
+        position: relative;
+        width: 100%;
+        height: 560px;
+        overflow: hidden;
+    }
+    .blog-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .blog-hero-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 40px 20px;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        color: white;
+    }
+    .blog-hero-overlay h1 {
+        font-size: 2.4em;
+        margin: 8px 0 0;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+    .blog-hero-overlay .blog-date {
+        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        opacity: 0.9;
+    }
+    .blog-article {
+        /* main est un conteneur flex en colonne : sans width explicite,
+           l'article prend sa largeur de contenu meme sur mobile. */
+        width: 100%;
+        max-width: 750px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    .blog-article h2 {
+        margin-top: 40px;
+        font-size: 1.4em;
+    }
+    .blog-article p {
+        font-size: 1.05em;
+        line-height: 1.8;
+        text-align: left;
+        color: #444;
+        margin-bottom: 15px;
+    }
+    .blog-img {
+        width: 100%;
+        border-radius: 8px;
+        margin: 25px 0;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    .blog-table-wrap {
+        overflow-x: auto;
+        margin: 25px 0;
+    }
+    .blog-table-wrap table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95em;
+    }
+    .blog-table-wrap th,
+    .blog-table-wrap td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+        white-space: normal;
+        vertical-align: top;
+    }
+    .blog-table-wrap th {
+        background: #f0f6ff;
+    }
+    .blog-back {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #4695fc;
+        color: white;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: background 0.2s;
+    }
+    .blog-back:hover {
+        background: #3578d8;
+    }
+    .blog-back:visited {
+        color: white;
+    }
+    @media (max-width: 600px) {
+        .blog-hero {
+            height: 350px;
+        }
+        .blog-hero-overlay h1 {
+            font-size: 1.6em;
+        }
+    }
+</style>

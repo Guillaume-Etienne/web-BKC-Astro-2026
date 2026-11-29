@@ -1,0 +1,215 @@
+---
+import MenuES from '../../../components/MenuES.astro';
+import Footer from '../../../components/Footer.astro';
+import Analytics from '../../../components/Analytics.astro';
+import Seo from '../../../components/Seo.astro';
+import { blogPostingJsonLd } from '../../../i18n/jsonld.js';
+import '../../../sass/general.scss';
+
+const titulo = "¿Dónde hacer kitesurf en febrero? 6 spots con calor comparados";
+const description = "Viento, agua, condiciones, gente: 6 destinos de kitesurf para febrero comparados con honestidad, del Caribe a Ciudad del Cabo, y nuestra laguna de Bilene en Mozambique.";
+const image = '/images/blog/fevrier/kite-chenal-drone.webp';
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+    <Seo page="blogFevrier" lang="es" type="article" title={titulo} description={description} image={image}>
+      <script type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd('blogFevrier', 'es', {
+        headline: titulo,
+        description,
+        image,
+        datePublished: '2026-11-29',
+      }))} />
+    </Seo>
+    <Analytics />
+</head>
+<body>
+    <MenuES page="blogFevrier" />
+
+    <main>
+        <div class="blog-hero">
+            <img src={image} alt="Un kitesurfista recorre un canal de agua plana junto a un banco de arena, laguna de Bilene, vista de dron">
+            <div class="blog-hero-overlay">
+                <span class="blog-date">Noviembre 2026</span>
+                <h1>¿Dónde hacer kitesurf en febrero? 6 spots con calor comparados</h1>
+            </div>
+        </div>
+
+        <article class="blog-article">
+            <p>
+                Febrero es el mes en el que las ganas de sol se vuelven urgentes. Buena noticia: también es uno de los mejores meses del año para hacer kite con calor, siempre que elijas bien. Aquí tienes 6 destinos donde sopla en febrero, con la fuerza del viento, la temperatura del agua, las condiciones y la gente que vas a encontrar. El nuestro está en la lista, no lo escondemos, pero la comparación es honesta.
+            </p>
+
+            <h2>En resumen: ¿dónde hacer kitesurf en febrero?</h2>
+            <div class="blog-table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Spot</th><th>Viento en febrero</th><th>Agua</th><th>Condiciones</th><th>Para quién</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Bilene (Mozambique)</td><td>térmico, ~15 nudos</td><td>caliente, shorty</td><td>laguna plana, se hace pie</td><td>de principiante a avanzado, foil</td></tr>
+                        <tr><td>Cabo Verde (Sal)</td><td>alisios fuertes, a menudo 20-25 nudos</td><td>~22 °C, neopreno 3/2</td><td>olas y chop</td><td>intermedios y avanzados</td></tr>
+                        <tr><td>Caribe (Guadalupe, Martinica)</td><td>alisios regulares, 15-20 nudos</td><td>~26 °C</td><td>lagunas tras el arrecife</td><td>todos los niveles</td></tr>
+                        <tr><td>Sudáfrica (Ciudad del Cabo)</td><td>muy fuerte, a menudo 25 nudos o más</td><td>fría, neopreno 4/3</td><td>olas; plano en Langebaan</td><td>avanzados</td></tr>
+                        <tr><td>Zanzíbar (Paje)</td><td>flojo, 12-18 nudos</td><td>caliente</td><td>laguna, según la marea</td><td>principiantes, freeride</td></tr>
+                        <tr><td>Egipto (mar Rojo)</td><td>todavía irregular</td><td>~21 °C, neopreno</td><td>plano y chop</td><td>todos los niveles</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>1. Bilene, Mozambique: pleno verano austral</h2>
+            <img src="/images/blog/fevrier/banc-sable-drone.webp" alt="Bancos de arena y agua plana entre la laguna de Bilene y el océano Índico, vista de dron" class="blog-img" loading="lazy">
+            <p>
+                En febrero estamos en pleno verano austral y el centro está abierto todo el mes. El viento es térmico: se levanta durante el día, sopla alrededor de 15 nudos y cae al atardecer. En la temporada, más del 90 % de los días se puede navegar, sobre todo con foil. La laguna mide 15 km y está protegida del océano: sin olas, sin corriente, y con una gran zona donde se hace pie para aprender.
+            </p>
+            <p>
+                Los riders avanzados se van en 20 minutos al Speed Spot, en la desembocadura: una franja de arena con agua plana a un lado y las olas del océano al otro. Nuestro récord: 12 kiters a la vez en el agua. Se llega por Maputo y luego son 3 h de carretera (el traslado está incluido en nuestro <a href="/es/kite-camp-mozambique/">kite camp</a>).
+            </p>
+
+            <h2>2. Cabo Verde (Sal, Boa Vista): los alisios a tope</h2>
+            <p>
+                Febrero es uno de los meses con más viento en Cabo Verde: los alisios soplan fuertes y regulares, a menudo entre 20 y 25 nudos. Es el destino cálido más cercano para buena parte de Europa occidental, a unas 6 h de vuelo. A cambio, el agua es fresca para una isla tropical, las condiciones son sobre todo olas y chop, y los spots más conocidos tienen mucha gente.
+            </p>
+
+            <h2>3. Caribe (Guadalupe, Martinica): calor y comodidad</h2>
+            <p>
+                Los alisios soplan de diciembre a mayo, a menudo entre 15 y 20 nudos, y el agua ronda los 26 °C. Los spots más fáciles son lagunas protegidas por el arrecife de coral, como Saint-François en Guadalupe o Pointe Faula en Martinica. Lo malo: febrero es temporada alta, con los precios y la gente que eso supone, y algún chubasco pasajero.
+            </p>
+
+            <h2>4. Sudáfrica (Ciudad del Cabo): igual de potente</h2>
+            <p>
+                Febrero está en plena temporada de viento en Ciudad del Cabo. El «Cape Doctor» sopla muy fuerte, a menudo por encima de 25 nudos: ideal para el big air y las olas, mucho menos para empezar. El Atlántico sigue frío, neopreno 4/3 imprescindible. Para agua plana, hay que ir a la laguna de Langebaan, a 1 h 30 al norte.
+            </p>
+
+            <h2>5. Zanzíbar (Paje): el final del kaskazi</h2>
+            <p>
+                Febrero es el último mes del kaskazi, el viento del noreste que sopla desde diciembre. Sigue siendo más bien flojo, a menudo entre 12 y 18 nudos. La laguna es preciosa, pero las mareas son fuertes: con marea baja el agua se retira muy lejos y hay que organizar las sesiones según la tabla de mareas. En marzo el viento baja aún más y se acerca la temporada de lluvias.
+            </p>
+
+            <h2>6. Egipto (mar Rojo): todavía no es su temporada</h2>
+            <p>
+                Vuelos cortos, centros bien equipados, lagunas planas: Egipto tiene sus ventajas. Pero en febrero todavía es invierno allí. El viento es irregular, el agua ronda los 21 °C y las noches son frescas. La temporada arranca de verdad en primavera.
+            </p>
+
+            <h2>Entonces, ¿adónde vamos?</h2>
+            <p>
+                Viento fuerte cerca de casa: Cabo Verde. Lagunas cálidas con todas las comodidades: el Caribe, si el presupuesto lo permite. Big air en agua fría: Ciudad del Cabo. Agua plana y caliente, y casi nadie alrededor, tanto si empiezas como si progresas o haces foil: la laguna de Bilene. Puedes venir solo: en nuestro <a href="/es/kite-camp-mozambique/">kite camp</a> te alojas con otros kiters, cada uno en su habitación. Los precios están en la <a href="/es/services-precios-bilene-kitesurf-mozambique/">página de precios</a>, y todo lo práctico en nuestra <a href="/es/preparar-tu-viaje-a-bilene-mozambique/">guía de preparación</a>.
+            </p>
+            <p>
+                Lee también: <a href="/es/blog/donde-hacer-kitesurf-en-enero/">dónde hacer kitesurf en enero</a> y <a href="/es/blog/donde-hacer-kitesurf-en-marzo/">dónde hacer kitesurf en marzo</a>.
+            </p>
+
+            <a href="/es/blog/" class="blog-back">&larr; Volver al blog</a>
+        </article>
+    </main>
+
+    <Footer />
+</body>
+</html>
+
+<style>
+    .blog-hero {
+        position: relative;
+        width: 100%;
+        height: 560px;
+        overflow: hidden;
+    }
+    .blog-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .blog-hero-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 40px 20px;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        color: white;
+    }
+    .blog-hero-overlay h1 {
+        font-size: 2.4em;
+        margin: 8px 0 0;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+    .blog-hero-overlay .blog-date {
+        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        opacity: 0.9;
+    }
+    .blog-article {
+        /* main est un conteneur flex en colonne : sans width explicite,
+           l'article prend sa largeur de contenu meme sur mobile. */
+        width: 100%;
+        max-width: 750px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    .blog-article h2 {
+        margin-top: 40px;
+        font-size: 1.4em;
+    }
+    .blog-article p {
+        font-size: 1.05em;
+        line-height: 1.8;
+        text-align: left;
+        color: #444;
+        margin-bottom: 15px;
+    }
+    .blog-img {
+        width: 100%;
+        border-radius: 8px;
+        margin: 25px 0;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    .blog-table-wrap {
+        overflow-x: auto;
+        margin: 25px 0;
+    }
+    .blog-table-wrap table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95em;
+    }
+    .blog-table-wrap th,
+    .blog-table-wrap td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+        white-space: normal;
+        vertical-align: top;
+    }
+    .blog-table-wrap th {
+        background: #f0f6ff;
+    }
+    .blog-back {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #4695fc;
+        color: white;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: background 0.2s;
+    }
+    .blog-back:hover {
+        background: #3578d8;
+    }
+    .blog-back:visited {
+        color: white;
+    }
+    @media (max-width: 600px) {
+        .blog-hero {
+            height: 350px;
+        }
+        .blog-hero-overlay h1 {
+            font-size: 1.6em;
+        }
+    }
+</style>
