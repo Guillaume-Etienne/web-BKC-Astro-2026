@@ -1,0 +1,68 @@
+name: Déploiement bilenekite.com (Infomaniak)
+
+# À chaque push sur refonte-v2 : compile le site et envoie sur Infomaniak
+# uniquement les fichiers modifiés (voir .github/scripts/deploy-ftp.sh).
+#
+# Sécurité : tant que la variable du dépôt DEPLOY_LIVE ne vaut pas "true",
+# le déploiement tourne en MODE ESSAI (il liste ce qu'il ferait, sans rien
+# envoyer). On peut aussi le lancer à la main depuis l'onglet Actions.
+#
+# Secrets à créer (Settings → Secrets and variables → Actions) :
+#   FTP_HOST, FTP_USER, FTP_PASSWORD
+# Variable (même écran, onglet Variables) : DEPLOY_LIVE = true pour activer.
+
+on:
+  push:
+    branches: ["refonte-v2"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Mode essai (ne rien envoyer)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "infomaniak"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Astro (production)
+        run: npm run build
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Envoi sur Infomaniak
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          EVENT: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          DEPLOY_LIVE: ${{ vars.DEPLOY_LIVE }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            export DRY_RUN="$INPUT_DRY_RUN"          # lancement manuel : la case décide
+          elif [ "$DEPLOY_LIVE" = "true" ]; then
+            export DRY_RUN=false                     # push + déploiement activé
+          else
+            export DRY_RUN=true                      # push, pas encore activé : essai
+          fi
+          bash .github/scripts/deploy-ftp.sh
