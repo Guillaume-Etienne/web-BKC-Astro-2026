@@ -1,0 +1,212 @@
+---
+import Menu from '../../../components/Menu.astro';
+import Footer from '../../../components/Footer.astro';
+import Analytics from '../../../components/Analytics.astro';
+import Seo from '../../../components/Seo.astro';
+import { blogPostingJsonLd } from '../../../i18n/jsonld.js';
+import '../../../sass/general.scss';
+
+const titre = "Où kiter en janvier ? 6 spots au chaud comparés";
+const description = "Vent, eau, plan d'eau, foule : 6 destinations kitesurf pour janvier comparées honnêtement, du Cap-Vert au Cap, jusqu'à notre lagune de Bilène au Mozambique.";
+const image = '/images/blog/janvier/kites-lagune-drone.webp';
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+    <Seo page="blogJanvier" lang="fr" type="article" title={titre} description={description} image={image}>
+      <script type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd('blogJanvier', 'fr', {
+        headline: titre,
+        description,
+        image,
+        datePublished: '2026-11-29',
+      }))} />
+    </Seo>
+    <Analytics />
+</head>
+<body>
+    <Menu page="blogJanvier" />
+
+    <main>
+        <div class="blog-hero">
+            <img src={image} alt="Kitesurfeurs sur l'eau plate de la lagune de Bilène, vue de drone, l'océan Indien au fond">
+            <div class="blog-hero-overlay">
+                <span class="blog-date">Novembre 2026</span>
+                <h1>Où kiter en janvier ? 6 spots au chaud comparés</h1>
+            </div>
+        </div>
+
+        <article class="blog-article">
+            <p>
+                En janvier, les spots européens sont froids et souvent sans vent. Pour retrouver à la fois du vent, de l'eau chaude et un peu de place sur l'eau, il faut partir loin. Voici 6 destinations où ça souffle en janvier, avec ce qu'on y trouve vraiment : la force du vent, la température de l'eau, le plan d'eau et le monde. On commence par la nôtre, on ne va pas faire semblant d'être neutres, mais le tableau est honnête.
+            </p>
+
+            <h2>En résumé : où kiter en janvier ?</h2>
+            <div class="blog-table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Spot</th><th>Vent en janvier</th><th>Eau</th><th>Plan d'eau</th><th>Pour qui</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Bilène (Mozambique)</td><td>thermique, ~15 nœuds</td><td>chaude, shorty</td><td>lagune plate, on a pied</td><td>du débutant au confirmé, foil</td></tr>
+                        <tr><td>Cap-Vert (Sal)</td><td>alizés forts, souvent 20-25 nœuds</td><td>~22 °C, combi 3/2</td><td>vagues et clapot</td><td>intermédiaires et confirmés</td></tr>
+                        <tr><td>Afrique du Sud (Le Cap)</td><td>très fort, souvent 25 nœuds et plus</td><td>froide, combi 4/3</td><td>vagues ; plat à Langebaan</td><td>confirmés</td></tr>
+                        <tr><td>Brésil (Ceará)</td><td>fin de saison, il faiblit</td><td>chaude</td><td>lagunes et mer</td><td>tous niveaux, plutôt début janvier</td></tr>
+                        <tr><td>Zanzibar (Paje)</td><td>plutôt léger, 12-18 nœuds</td><td>chaude</td><td>lagon, selon la marée</td><td>débutants, freeride</td></tr>
+                        <tr><td>Égypte (mer Rouge)</td><td>moins régulier qu'au printemps</td><td>~21 °C, combi</td><td>plat et clapot</td><td>tous niveaux</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>1. Bilène, Mozambique : l'eau plate et chaude</h2>
+            <img src="/images/blog/janvier/lagune-banc-drone.webp" alt="La lagune de Bilène vue de drone : bancs de sable, eau turquoise et quelques kites" class="blog-img" loading="lazy">
+            <p>
+                En janvier, c'est l'été austral. Le vent est un thermique : il se lève en journée et tombe le soir, autour de 15 nœuds. Sur toute la saison, de mi-septembre à mi-mars, plus de 90 % des jours sont navigables, surtout depuis que le foil existe. La lagune fait 15 km de long, elle est protégée de l'océan : pas de vagues, pas de courant, et une grande zone où l'on a pied pour apprendre. Notre record de fréquentation : 12 kiters en même temps sur l'eau.
+            </p>
+            <p>
+                Bon à savoir : on est fermés pendant les fêtes et on rouvre le 7 janvier. On arrive en avion à Maputo, puis 3 h de route (le transfert est compris dans notre <a href="/fr/kite-camp-mozambique/">kite camp</a>), ou en <a href="/fr/blog/enavion/">Cessna</a> directement.
+            </p>
+
+            <h2>2. Cap-Vert (Sal, Boa Vista) : du vent fort, pas trop loin</h2>
+            <p>
+                Janvier est en plein dans la saison des alizés : le vent est fort et régulier, souvent entre 20 et 25 nœuds. C'est la destination chaude la plus proche de l'Europe de l'Ouest, à environ 6 h de vol. En échange, l'eau est fraîche pour une île tropicale, le plan d'eau est plutôt fait de vagues et de clapot, et les spots les plus connus comme Kite Beach, à Sal, sont bien fréquentés.
+            </p>
+
+            <h2>3. Afrique du Sud (Le Cap) : pour les gros bras</h2>
+            <p>
+                De novembre à mars, le vent du sud-est (le « Cape Doctor ») souffle très fort, souvent au-dessus de 25 nœuds. C'est un paradis pour le big air et les vagues, beaucoup moins pour apprendre. L'eau de l'Atlantique reste froide, même en plein été : combinaison 4/3 obligatoire. Pour de l'eau plate, il faut monter à la lagune de Langebaan, environ 1 h 30 au nord du Cap.
+            </p>
+
+            <h2>4. Brésil (Ceará) : la fin de saison</h2>
+            <p>
+                La grande saison du Ceará (Cumbuco, Jericoacoara…) va de juillet à janvier. En janvier, on est donc dans la dernière ligne droite : il y a encore de bonnes journées, mais le vent devient moins fiable au fil du mois. À viser plutôt en début de mois, ou plus tôt dans la saison.
+            </p>
+
+            <h2>5. Zanzibar (Paje) : du vent léger et des marées</h2>
+            <p>
+                De décembre à février souffle le kaskazi, un vent de nord-est plutôt léger, souvent entre 12 et 18 nœuds. Le lagon derrière le récif est magnifique, mais les marées sont fortes : à marée basse, l'eau se retire loin et on cale ses sessions sur les horaires de marée. Bien pour débuter ou naviguer tranquille avec une grande aile.
+            </p>
+
+            <h2>6. Égypte (mer Rouge) : la plus proche, la plus fraîche</h2>
+            <p>
+                Environ 5 h de vol, des centres bien équipés, des lagunes plates : l'Égypte reste une valeur sûre. Mais janvier n'est pas sa meilleure période. Le vent y est moins régulier qu'au printemps et en été, l'eau tourne autour de 21 °C et les soirées sont fraîches. Combinaison de rigueur.
+            </p>
+
+            <h2>Alors, on part où ?</h2>
+            <p>
+                Tu veux du vent fort et l'eau froide ne te fait pas peur : Le Cap. Tu veux des alizés à quelques heures de chez toi : le Cap-Vert. Tu veux de l'eau plate et chaude, et de la place pour tracer ta ligne, pour apprendre, progresser ou foiler : viens voir la lagune. Tu peux même venir seul : dans notre <a href="/fr/kite-camp-mozambique/">kite camp</a>, tu es logé avec d'autres kiteurs, chacun sa chambre. Les tarifs sont sur la <a href="/fr/les-prix-bilene-kite-center/">page prix</a>, et tout le pratique (vols, visa, saison) dans notre <a href="/fr/La-préparation-de-votre-voyage-a-bilene-au-mozambique/">guide de préparation</a>.
+            </p>
+
+            <a href="/fr/blog/" class="blog-back">&larr; Retour au blog</a>
+        </article>
+    </main>
+
+    <Footer />
+</body>
+</html>
+
+<style>
+    .blog-hero {
+        position: relative;
+        width: 100%;
+        height: 560px;
+        overflow: hidden;
+    }
+    .blog-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .blog-hero-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 40px 20px;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        color: white;
+    }
+    .blog-hero-overlay h1 {
+        font-size: 2.4em;
+        margin: 8px 0 0;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+    .blog-hero-overlay .blog-date {
+        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        opacity: 0.9;
+    }
+    .blog-article {
+        /* main est un conteneur flex en colonne : sans width explicite,
+           l'article prend sa largeur de contenu meme sur mobile. */
+        width: 100%;
+        max-width: 750px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    .blog-article h2 {
+        margin-top: 40px;
+        font-size: 1.4em;
+    }
+    .blog-article p {
+        font-size: 1.05em;
+        line-height: 1.8;
+        text-align: left;
+        color: #444;
+        margin-bottom: 15px;
+    }
+    .blog-img {
+        width: 100%;
+        border-radius: 8px;
+        margin: 25px 0;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    .blog-table-wrap {
+        overflow-x: auto;
+        margin: 25px 0;
+    }
+    .blog-table-wrap table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95em;
+    }
+    .blog-table-wrap th,
+    .blog-table-wrap td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+        white-space: normal;
+        vertical-align: top;
+    }
+    .blog-table-wrap th {
+        background: #f0f6ff;
+    }
+    .blog-back {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #4695fc;
+        color: white;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: background 0.2s;
+    }
+    .blog-back:hover {
+        background: #3578d8;
+    }
+    .blog-back:visited {
+        color: white;
+    }
+    @media (max-width: 600px) {
+        .blog-hero {
+            height: 350px;
+        }
+        .blog-hero-overlay h1 {
+            font-size: 1.6em;
+        }
+    }
+</style>

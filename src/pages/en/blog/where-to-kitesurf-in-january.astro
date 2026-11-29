@@ -1,0 +1,212 @@
+---
+import MenuEN from '../../../components/MenuEN.astro';
+import Footer from '../../../components/Footer.astro';
+import Analytics from '../../../components/Analytics.astro';
+import Seo from '../../../components/Seo.astro';
+import { blogPostingJsonLd } from '../../../i18n/jsonld.js';
+import '../../../sass/general.scss';
+
+const title = "Where to kitesurf in January? 6 warm spots compared";
+const description = "Wind, water, riding conditions, crowds: 6 kitesurf destinations for January compared honestly, from Cape Verde to Cape Town, and our Bilene lagoon in Mozambique.";
+const image = '/images/blog/janvier/kites-lagune-drone.webp';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+    <Seo page="blogJanvier" lang="en" type="article" title={title} description={description} image={image}>
+      <script type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd('blogJanvier', 'en', {
+        headline: title,
+        description,
+        image,
+        datePublished: '2026-11-29',
+      }))} />
+    </Seo>
+    <Analytics />
+</head>
+<body>
+    <MenuEN page="blogJanvier" />
+
+    <main>
+        <div class="blog-hero">
+            <img src={image} alt="Kitesurfers on the flat water of the Bilene lagoon, drone view, with the Indian Ocean behind">
+            <div class="blog-hero-overlay">
+                <span class="blog-date">November 2026</span>
+                <h1>Where to kitesurf in January? 6 warm spots compared</h1>
+            </div>
+        </div>
+
+        <article class="blog-article">
+            <p>
+                In January, European spots are cold and often windless. To get wind, warm water and some space on the water all at once, you have to travel. Here are 6 destinations where it blows in January, with what you actually get: wind strength, water temperature, riding conditions and crowds. We start with ours, we won't pretend to be neutral, but the table is honest.
+            </p>
+
+            <h2>In short: where to kitesurf in January?</h2>
+            <div class="blog-table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Spot</th><th>Wind in January</th><th>Water</th><th>Conditions</th><th>Best for</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Bilene (Mozambique)</td><td>thermal, ~15 knots</td><td>warm, shorty</td><td>flat lagoon, standing depth</td><td>beginners to advanced, foil</td></tr>
+                        <tr><td>Cape Verde (Sal)</td><td>strong trade winds, often 20-25 knots</td><td>~22 °C, 3/2 wetsuit</td><td>waves and chop</td><td>intermediate and advanced</td></tr>
+                        <tr><td>South Africa (Cape Town)</td><td>very strong, often 25+ knots</td><td>cold, 4/3 wetsuit</td><td>waves; flat at Langebaan</td><td>advanced</td></tr>
+                        <tr><td>Brazil (Ceará)</td><td>end of season, dropping</td><td>warm</td><td>lagoons and sea</td><td>all levels, early January</td></tr>
+                        <tr><td>Zanzibar (Paje)</td><td>fairly light, 12-18 knots</td><td>warm</td><td>lagoon, tide-dependent</td><td>beginners, freeride</td></tr>
+                        <tr><td>Egypt (Red Sea)</td><td>less steady than in spring</td><td>~21 °C, wetsuit</td><td>flat and chop</td><td>all levels</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>1. Bilene, Mozambique: warm flat water</h2>
+            <img src="/images/blog/janvier/lagune-banc-drone.webp" alt="The Bilene lagoon from a drone: sandbanks, turquoise water and a few kites" class="blog-img" loading="lazy">
+            <p>
+                January is the southern summer. The wind is thermal: it picks up during the day and drops in the evening, around 15 knots. Over the whole season, from mid-September to mid-March, more than 90% of days are rideable, especially since foils came along. The lagoon is 15 km long and sheltered from the ocean: no waves, no current, and a large standing-depth area to learn in. Our busiest day ever: 12 kiters on the water at the same time.
+            </p>
+            <p>
+                Good to know: we close over the holidays and reopen on 7 January. You fly into Maputo, then it's a 3-hour drive (the transfer is included in our <a href="/en/kite-camp-mozambique/">kite camp</a>), or you can come straight in by <a href="/en/blog/by-plane/">Cessna</a>.
+            </p>
+
+            <h2>2. Cape Verde (Sal, Boa Vista): strong wind, not too far</h2>
+            <p>
+                January is right in the trade-wind season: the wind is strong and steady, often between 20 and 25 knots. It's the closest warm destination for much of Western Europe, about 6 hours' flight. On the other hand, the water is cool for a tropical island, conditions are mostly waves and chop, and the best-known spots, like Kite Beach on Sal, get busy.
+            </p>
+
+            <h2>3. South Africa (Cape Town): for the hardcore</h2>
+            <p>
+                From November to March, the south-easterly (the "Cape Doctor") blows very hard, often above 25 knots. It's a paradise for big air and waves, much less so for learning. The Atlantic stays cold even in midsummer: a 4/3 wetsuit is a must. For flat water, head to the Langebaan lagoon, about 1 h 30 north of Cape Town.
+            </p>
+
+            <h2>4. Brazil (Ceará): the end of the season</h2>
+            <p>
+                The main season in Ceará (Cumbuco, Jericoacoara…) runs from July to January. So January is the home stretch: there are still good days, but the wind gets less reliable as the month goes on. Better early in the month, or earlier in the season.
+            </p>
+
+            <h2>5. Zanzibar (Paje): light wind and tides</h2>
+            <p>
+                From December to February the kaskazi blows, a fairly light north-easterly, often between 12 and 18 knots. The lagoon behind the reef is beautiful, but the tides are big: at low tide the water goes out a long way, so you plan your sessions around the tide tables. Good for learning or cruising on a big kite.
+            </p>
+
+            <h2>6. Egypt (Red Sea): the closest, and the coolest</h2>
+            <p>
+                Short flights from Europe, well-equipped centres, flat lagoons: Egypt is a safe bet. But January isn't its best month. The wind is less steady than in spring and summer, the water is around 21 °C and the evenings are chilly. Bring a wetsuit.
+            </p>
+
+            <h2>So, where to?</h2>
+            <p>
+                You want strong wind and cold water doesn't scare you: Cape Town. You want trade winds a few hours from home: Cape Verde. You want warm flat water and room to ride, whether you're learning, progressing or foiling: come and see the lagoon. You can even come on your own: in our <a href="/en/kite-camp-mozambique/">kite camp</a> you stay with other kiters, each in your own room. Prices are on the <a href="/en/services-prices-bilene-kitesurf-mozambique/">prices page</a>, and all the practical details (flights, visa, season) in our <a href="/en/prepare-your-trip-to-bilene-mozambique/">trip guide</a>.
+            </p>
+
+            <a href="/en/blog/" class="blog-back">&larr; Back to the blog</a>
+        </article>
+    </main>
+
+    <Footer />
+</body>
+</html>
+
+<style>
+    .blog-hero {
+        position: relative;
+        width: 100%;
+        height: 560px;
+        overflow: hidden;
+    }
+    .blog-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .blog-hero-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 40px 20px;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        color: white;
+    }
+    .blog-hero-overlay h1 {
+        font-size: 2.4em;
+        margin: 8px 0 0;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+    .blog-hero-overlay .blog-date {
+        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        opacity: 0.9;
+    }
+    .blog-article {
+        /* main est un conteneur flex en colonne : sans width explicite,
+           l'article prend sa largeur de contenu meme sur mobile. */
+        width: 100%;
+        max-width: 750px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    .blog-article h2 {
+        margin-top: 40px;
+        font-size: 1.4em;
+    }
+    .blog-article p {
+        font-size: 1.05em;
+        line-height: 1.8;
+        text-align: left;
+        color: #444;
+        margin-bottom: 15px;
+    }
+    .blog-img {
+        width: 100%;
+        border-radius: 8px;
+        margin: 25px 0;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    .blog-table-wrap {
+        overflow-x: auto;
+        margin: 25px 0;
+    }
+    .blog-table-wrap table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95em;
+    }
+    .blog-table-wrap th,
+    .blog-table-wrap td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+        white-space: normal;
+        vertical-align: top;
+    }
+    .blog-table-wrap th {
+        background: #f0f6ff;
+    }
+    .blog-back {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #4695fc;
+        color: white;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: background 0.2s;
+    }
+    .blog-back:hover {
+        background: #3578d8;
+    }
+    .blog-back:visited {
+        color: white;
+    }
+    @media (max-width: 600px) {
+        .blog-hero {
+            height: 350px;
+        }
+        .blog-hero-overlay h1 {
+            font-size: 1.6em;
+        }
+    }
+</style>
