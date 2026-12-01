@@ -28,3 +28,9 @@ RedirectMatch 301 ^/en/gallery-pictures-video-bilene-kite-mozambique\.html$ http
 # Slug erroné (sans « bilene ») trouvé en 404 dans la Search Console le 26/11/2026 —
 # jamais généré par le site, vient d'un lien externe.
 RedirectMatch 301 ^/en/the-kitesurf-spot-in-mozambique/?$ https://www.bilenekite.com/en/the-kitesurf-spot-in-bilene-mozambique/
+
+# Manifeste du déploiement automatique (.github/scripts/deploy-ftp.sh) : utile au
+# script (lu en FTP), pas aux visiteurs → interdit en HTTP.
+<Files ".deploy-manifest">
+    Require all denied
+</Files>
