@@ -50,12 +50,15 @@ const MESSAGES = {
     en: 'Hello! I’m interested in a kite trip in Mozambique.',
     es: '¡Hola! Me interesa un kite trip en Mozambique.',
   },
+  // 03/12/2026 : « j'aimerais réserver une place » engageait trop — 4 clics
+  // WhatsApp payés depuis cette page, 0 message envoyé. Une simple question
+  // est plus facile à envoyer ; le début (« page kite camp ») reste le repère.
   camp: {
-    fr: 'Bonjour ! Je viens de votre page kite camp, j’aimerais réserver une place.',
-    en: 'Hello! I’m coming from your kite camp page, I’d like to book a place.',
-    es: '¡Hola! Vengo de vuestra página del kite camp, me gustaría reservar una plaza.',
-    de: 'Hallo! Ich komme von eurer Kitecamp-Seite und würde gern einen Platz buchen.',
-    pl: 'Dzień dobry! Piszę z Waszej strony o obozie kite – chcę zarezerwować miejsce.',
+    fr: 'Bonjour ! Je viens de votre page kite camp : il vous reste de la place cet hiver ?',
+    en: 'Hello! I’m coming from your kite camp page: do you still have places this winter?',
+    es: '¡Hola! Vengo de vuestra página del kite camp: ¿os quedan plazas este invierno?',
+    de: 'Hallo! Ich komme von eurer Kitecamp-Seite: Habt ihr diesen Winter noch Plätze frei?',
+    pl: 'Dzień dobry! Piszę z Waszej strony o obozie kite – czy są jeszcze wolne miejsca tej zimy?',
   },
   home: DEFAULT,
   ambassador: {
