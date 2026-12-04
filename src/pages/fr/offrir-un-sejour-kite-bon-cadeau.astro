@@ -1,0 +1,194 @@
+---
+// ============================================================================
+//  BON CADEAU — page SEO (indexee), cle "gift" dans src/i18n/pages.js
+// ----------------------------------------------------------------------------
+//  Cree le 04/12/2026 pour la pub de Noel. Decisions de Guillaume :
+//  - 3 bons a prix fixe (tarifs de la page prix) + un montant libre ;
+//  - paiement par virement, ou en especes au centre ;
+//  - bon PDF nominatif, prepare avec tools/bon-cadeau/ ; valable 12 mois.
+//  Reprend les classes .lp- de _landing.scss (body.lp) : aucun style propre.
+//  Si les tarifs changent : mettre a jour ici ET dans les versions EN/ES.
+// ============================================================================
+import Menu from '../../components/Menu.astro';
+import Footer from '../../components/Footer.astro';
+import Analytics from '../../components/Analytics.astro';
+import Seo from '../../components/Seo.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
+import Reviews from '../../components/Reviews.astro';
+import { businessJsonLd, faqJsonLd } from '../../i18n/jsonld.js';
+import { enquiryFormUrl } from '../../i18n/enquiryForm.js';
+import '../../sass/general.scss';
+
+const bons = [
+  { nom: 'Le baptême', pour: 'Pour découvrir le kite', prix: '90 €', detail: 'en petit groupe · 120 € en cours privé',
+    inclus: ['2 h de cours avec un moniteur diplômé', 'Tout le matériel fourni', 'Dans un mètre d’eau chaude, sans vague'] },
+  { nom: 'Les premiers bords', pour: 'Pour vraiment commencer', prix: '172 €', detail: 'en petit groupe · 220 € en cours privé', phare: true,
+    inclus: ['4 h de cours avec un moniteur diplômé', 'Tout le matériel fourni', 'Moniteur à la radio dans l’eau'] },
+  { nom: 'La semaine', pour: 'Pour partir apprendre au soleil', prix: '645 €', detail: 'par personne, chambre à deux · 820 € en chambre seule',
+    inclus: ['10 h de cours en petit groupe', 'Transferts aéroport compris', '7 nuits à deux pas du spot', '5 h de location SUP'] },
+];
+
+const faqItems = [
+  { q: `Combien de temps le bon est-il valable ?`, a: `12 mois à partir de la date d'achat. Le centre est ouvert de mi-septembre à mi-mars, et fermé pendant les fêtes, du 17 décembre au 6 janvier.` },
+  { q: `Comment je paie ?`, a: `Par virement bancaire : on vous envoie nos coordonnées sur WhatsApp ou par mail. Si vous êtes déjà à Bilene, vous pouvez aussi payer en espèces au centre.` },
+  { q: `Comment je reçois le bon ?`, a: `En PDF, au nom de la personne à qui vous l'offrez, par mail ou sur WhatsApp, dès que le paiement est reçu. Vous pouvez l'imprimer ou le transférer tel quel.` },
+  { q: `Les vols sont compris ?`, a: `Non, aucun bon ne comprend les vols. La semaine comprend les transferts depuis l'aéroport de Maputo, le logement et les cours ; les repas restent à part.` },
+  { q: `La personne n'a jamais fait de kite, c'est adapté ?`, a: `Oui, c'est même l'idéal : la lagune fait un mètre de fond, l'eau est chaude et il n'y a ni vague ni courant. Le baptême et les premiers bords sont faits pour ça.` },
+  { q: `Et si elle veut rester plus longtemps ?`, a: `Le montant du bon est déduit de son séjour : elle complète simplement la différence pour ce qu'elle ajoute.` },
+];
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+    <Seo
+        page="gift"
+        lang="fr"
+        title="Bon cadeau kitesurf : offrez du kite au soleil au Mozambique | Bilene"
+        description="Offrez un baptême de kite, 4 h de cours ou une semaine sur la lagune de Bilene, au Mozambique. Bon cadeau en PDF à son nom, valable 12 mois. Dès 90 €, ou le montant de votre choix."
+        image="/images/3-school/2.webp">
+        <script type="application/ld+json" set:html={JSON.stringify(businessJsonLd('fr'))} />
+        <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqItems))} />
+    </Seo>
+    <Analytics />
+</head>
+<body class="lp">
+
+    <Menu page="gift" />
+
+    <main>
+
+        <!-- ─── HERO ─────────────────────────────────────────── -->
+        <section class="lp-hero">
+            <video src="/images/miniHD-web.mp4" autoplay loop muted playsinline poster="/images/1-spot/9.webp">
+                Navigateur incompatible
+            </video>
+            <div class="lp-hero-texte">
+                <span class="lp-badge-saison">Bon en PDF, reçu tout de suite</span>
+                <p class="lp-eyebrow">Bon cadeau · Lagune de Bilene, Mozambique</p>
+                <h1>Offrez du kite au soleil</h1>
+                <p class="lp-accroche">
+                    Un baptême, des cours ou une semaine entière sur une lagune d’eau chaude, sans vague ni foule.
+                    <strong>Un bon à son nom, valable 12 mois.</strong>
+                </p>
+                <div class="lp-cta">
+                    <WhatsApp page="gift" lang="fr" label="Commander un bon sur WhatsApp" />
+                    <a class="lp-btn-second" href="#lp-contact">Commander par message</a>
+                </div>
+                <p class="lp-cta-note">Une vraie personne vous répond.</p>
+            </div>
+        </section>
+
+        <!-- ─── LES BONS ─────────────────────────────────────── -->
+        <section class="lp-formules">
+            <h2>Choisissez le bon</h2>
+            <p class="lp-formules-note">
+                Les prix sont ceux du centre, sans supplément. Le bon est valable 12 mois.
+            </p>
+            <div class="lp-packs">
+                {bons.map((b) => (
+                    <div class={b.phare ? 'lp-pack lp-pack--phare' : 'lp-pack'}>
+                        {b.phare && <span class="lp-pack-tag">Le plus offert</span>}
+                        <h3>{b.nom}</h3>
+                        <p class="lp-pack-pour">{b.pour}</p>
+                        <ul>
+                            {b.inclus.map((item) => <li>{item}</li>)}
+                        </ul>
+                        <p class="lp-pack-prix">
+                            {b.prix}
+                            <small>{b.detail}</small>
+                        </p>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <!-- ─── MONTANT LIBRE ────────────────────────────────── -->
+        <section class="lp-bloc">
+            <div class="lp-bloc-texte">
+                <h2>Ou le montant de votre choix</h2>
+                <p>
+                    50 €, 100 €, 300 €… Vous choisissez le montant, la personne l’utilise comme elle veut :
+                    cours, location de matériel, coaching, logement, sortie SUP.
+                    <strong>Le plus simple quand on ne sait pas quoi choisir.</strong>
+                </p>
+                <div class="lp-cta">
+                    <WhatsApp page="gift" lang="fr" label="Offrir un montant libre" />
+                </div>
+            </div>
+            <div class="lp-bloc-images">
+                <img src="/images/3-school/2.webp" alt="Cours de kite dans l’eau peu profonde de la lagune de Bilene" loading="lazy">
+                <img src="/images/1-spot/2.webp" alt="La lagune turquoise de Bilene, déserte" loading="lazy">
+            </div>
+        </section>
+
+        <!-- ─── COMMENT ÇA MARCHE ────────────────────────────── -->
+        <section class="lp-inclus">
+            <h2>Comment ça marche</h2>
+            <div class="lp-inclus-grid">
+                <div>
+                    <h3>1. Vous choisissez</h3>
+                    <p>Écrivez-nous sur WhatsApp ou par message : le bon, et le prénom de la personne.</p>
+                </div>
+                <div>
+                    <h3>2. Vous payez</h3>
+                    <p>Par virement bancaire. Si vous êtes à Bilene, en espèces au centre.</p>
+                </div>
+                <div>
+                    <h3>3. Vous recevez le bon</h3>
+                    <p>Un PDF à son nom, par mail ou WhatsApp. À imprimer ou à glisser dans une carte.</p>
+                </div>
+                <div>
+                    <h3>4. Elle choisit ses dates</h3>
+                    <p>De mi-septembre à mi-mars, dans les 12 mois. Elle nous écrit, on organise tout.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── AVIS ─────────────────────────────────────────── -->
+        <Reviews lang="fr" />
+
+        <!-- ─── QUESTIONS ────────────────────────────────────── -->
+        <section class="lp-faq">
+            <h2>Vos questions</h2>
+            <div class="lp-faq-list">
+                {faqItems.map(({ q, a }) => (
+                    <details>
+                        <summary>{q}</summary>
+                        <p>{a}</p>
+                    </details>
+                ))}
+            </div>
+            <p class="lp-faq-more">Pour un séjour complet, voyez aussi notre <a href="/fr/kite-camp-mozambique/">kite camp</a> et <a href="/fr/les-prix-bilene-kite-center/">tous nos tarifs</a>.</p>
+        </section>
+
+        <!-- ─── CTA FINAL ────────────────────────────────────── -->
+        <section class="lp-final">
+            <h2>Un cadeau qui sent le soleil et l’eau chaude</h2>
+            <div class="lp-cta lp-cta--centre">
+                <WhatsApp page="gift" lang="fr" label="Commander sur WhatsApp" />
+            </div>
+            <div class="lp-form-card" id="lp-contact">
+                <p class="lp-form-note">Ou écrivez-nous ici : dites-nous quel bon, et pour qui.</p>
+                <iframe
+                    id="bkc-enquiry"
+                    data-page-key="gift"
+                    title="Formulaire de contact du Bilene Kite Center"
+                    src={enquiryFormUrl('fr')}
+                    style="width:100%;border:0;display:block;height:560px"
+                    loading="lazy"></iframe>
+            </div>
+            <p class="lp-sortie">
+                Envie d’en voir plus ? <a href="/fr/le-spot-de-bilene-au-mozambique/">Découvrir le spot</a>
+            </p>
+        </section>
+
+    </main>
+
+    <WhatsApp page="gift" lang="fr" variant="bubble" />
+    <Footer />
+</body>
+</html>

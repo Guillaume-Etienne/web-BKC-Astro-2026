@@ -56,7 +56,9 @@ export const PAGES = {
   // les pages camp DE/PL existent et sont indexees ("Kitecamp", "obóz kite").
   camp:        { fr: '/fr/kite-camp-mozambique/', en: '/en/kite-camp-mozambique/', es: '/es/kite-camp-mozambique/',
                  de: '/de/kitecamp-mosambik/', pl: '/pl/oboz-kitesurfingowy-mozambik/' },
-  legal:       { fr: '/fr/mentions-légales/',                                         en: '/en/legal-notice/' /* es: à créer */ },
+  // Bon cadeau (04/12/2026, pub de Noël).
+  gift:        { fr: '/fr/offrir-un-sejour-kite-bon-cadeau/', en: '/en/kitesurf-gift-voucher/', es: '/es/regalar-kitesurf-bono-regalo/' },
+  legal:       { fr: '/fr/mentions-légales/',                                        en: '/en/legal-notice/' /* es: à créer */ },
 
   // Blog : une entrée par article (clé stable, indépendante du slug par langue).
   blog:         { fr: '/fr/blog/',          en: '/en/blog/',          es: '/es/blog/' },

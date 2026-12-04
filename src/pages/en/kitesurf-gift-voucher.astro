@@ -1,0 +1,190 @@
+---
+// ============================================================================
+//  GIFT VOUCHER — page SEO (indexee), cle "gift" dans src/i18n/pages.js
+// ----------------------------------------------------------------------------
+//  Version anglaise de /fr/offrir-un-sejour-kite-bon-cadeau/ : voir les
+//  decisions dans l'en-tete de la page FR. Tarifs a garder identiques.
+// ============================================================================
+import MenuEN from '../../components/MenuEN.astro';
+import Footer from '../../components/Footer.astro';
+import Analytics from '../../components/Analytics.astro';
+import Seo from '../../components/Seo.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
+import Reviews from '../../components/Reviews.astro';
+import { businessJsonLd, faqJsonLd } from '../../i18n/jsonld.js';
+import { enquiryFormUrl } from '../../i18n/enquiryForm.js';
+import '../../sass/general.scss';
+
+const bons = [
+  { nom: 'First taste', pour: 'To discover kitesurfing', prix: '€90', detail: 'small group · €120 private lesson',
+    inclus: ['2 h lesson with a certified instructor', 'All gear included', 'In one metre of warm water, no waves'] },
+  { nom: 'First rides', pour: 'To really get started', prix: '€172', detail: 'small group · €220 private lessons', phare: true,
+    inclus: ['4 h of lessons with a certified instructor', 'All gear included', 'Instructor on the radio in the water'] },
+  { nom: 'The full week', pour: 'To learn in the sun', prix: '€645', detail: 'per person, shared room · €820 own room',
+    inclus: ['10 h of small-group lessons', 'Airport transfers included', '7 nights a short walk from the spot', '5 h of SUP rental'] },
+];
+
+const faqItems = [
+  { q: `How long is the voucher valid?`, a: `12 months from the date of purchase. The centre is open from mid-September to mid-March, and closed over the holidays, from 17 December to 6 January.` },
+  { q: `How do I pay?`, a: `By bank transfer: we send you our bank details on WhatsApp or by email. If you are already in Bilene, you can also pay cash at the centre.` },
+  { q: `How do I receive the voucher?`, a: `As a PDF in the name of the person you are giving it to, by email or WhatsApp, as soon as payment is received. Print it or forward it as it is.` },
+  { q: `Are flights included?`, a: `No, none of the vouchers include flights. The full week includes transfers from Maputo airport, accommodation and lessons; meals are extra.` },
+  { q: `They have never kitesurfed, is it suitable?`, a: `Yes, it is ideal: the lagoon is one metre deep, the water is warm and there are no waves or currents. The first taste and first rides vouchers are made for exactly that.` },
+  { q: `What if they want to stay longer?`, a: `The voucher value is deducted from their stay: they simply pay the difference for anything they add.` },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+    <Seo
+        page="gift"
+        lang="en"
+        title="Kitesurf gift voucher: give kiting in the sun in Mozambique | Bilene"
+        description="Give a kitesurf taster, 4 h of lessons or a full week on the Bilene lagoon in Mozambique. PDF gift voucher in their name, valid 12 months. From €90, or any amount you choose."
+        image="/images/3-school/2.webp">
+        <script type="application/ld+json" set:html={JSON.stringify(businessJsonLd('en'))} />
+        <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqItems))} />
+    </Seo>
+    <Analytics />
+</head>
+<body class="lp">
+
+    <MenuEN page="gift" />
+
+    <main>
+
+        <!-- ─── HERO ─────────────────────────────────────────── -->
+        <section class="lp-hero">
+            <video src="/images/miniHD-web.mp4" autoplay loop muted playsinline poster="/images/1-spot/9.webp">
+                Your browser does not support video
+            </video>
+            <div class="lp-hero-texte">
+                <span class="lp-badge-saison">PDF voucher, sent right away</span>
+                <p class="lp-eyebrow">Gift voucher · Bilene lagoon, Mozambique</p>
+                <h1>Give kitesurfing in the sun</h1>
+                <p class="lp-accroche">
+                    A taster, lessons or a whole week on a warm-water lagoon, with no waves and no crowds.
+                    <strong>A voucher in their name, valid 12 months.</strong>
+                </p>
+                <div class="lp-cta">
+                    <WhatsApp page="gift" lang="en" label="Order a voucher on WhatsApp" />
+                    <a class="lp-btn-second" href="#lp-contact">Order by message</a>
+                </div>
+                <p class="lp-cta-note">A real person answers you.</p>
+            </div>
+        </section>
+
+        <!-- ─── LES BONS ─────────────────────────────────────── -->
+        <section class="lp-formules">
+            <h2>Choose the voucher</h2>
+            <p class="lp-formules-note">
+                Same prices as at the centre, no extra charge. The voucher is valid for 12 months.
+            </p>
+            <div class="lp-packs">
+                {bons.map((b) => (
+                    <div class={b.phare ? 'lp-pack lp-pack--phare' : 'lp-pack'}>
+                        {b.phare && <span class="lp-pack-tag">Most given</span>}
+                        <h3>{b.nom}</h3>
+                        <p class="lp-pack-pour">{b.pour}</p>
+                        <ul>
+                            {b.inclus.map((item) => <li>{item}</li>)}
+                        </ul>
+                        <p class="lp-pack-prix">
+                            {b.prix}
+                            <small>{b.detail}</small>
+                        </p>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <!-- ─── MONTANT LIBRE ────────────────────────────────── -->
+        <section class="lp-bloc">
+            <div class="lp-bloc-texte">
+                <h2>Or any amount you like</h2>
+                <p>
+                    €50, €100, €300… You choose the amount, they use it however they want:
+                    lessons, gear rental, coaching, accommodation, a SUP outing.
+                    <strong>The easiest option when you are not sure what to pick.</strong>
+                </p>
+                <div class="lp-cta">
+                    <WhatsApp page="gift" lang="en" label="Give an amount of your choice" />
+                </div>
+            </div>
+            <div class="lp-bloc-images">
+                <img src="/images/3-school/2.webp" alt="Kite lesson in the shallow water of the Bilene lagoon" loading="lazy">
+                <img src="/images/1-spot/2.webp" alt="The empty turquoise lagoon of Bilene" loading="lazy">
+            </div>
+        </section>
+
+        <!-- ─── COMMENT ÇA MARCHE ────────────────────────────── -->
+        <section class="lp-inclus">
+            <h2>How it works</h2>
+            <div class="lp-inclus-grid">
+                <div>
+                    <h3>1. You choose</h3>
+                    <p>Message us on WhatsApp or through the form: which voucher, and the person’s first name.</p>
+                </div>
+                <div>
+                    <h3>2. You pay</h3>
+                    <p>By bank transfer. If you are in Bilene, cash at the centre.</p>
+                </div>
+                <div>
+                    <h3>3. You get the voucher</h3>
+                    <p>A PDF in their name, by email or WhatsApp. Print it or slip it into a card.</p>
+                </div>
+                <div>
+                    <h3>4. They pick their dates</h3>
+                    <p>From mid-September to mid-March, within 12 months. They message us, we organise everything.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── AVIS ─────────────────────────────────────────── -->
+        <Reviews lang="en" />
+
+        <!-- ─── QUESTIONS ────────────────────────────────────── -->
+        <section class="lp-faq">
+            <h2>Your questions</h2>
+            <div class="lp-faq-list">
+                {faqItems.map(({ q, a }) => (
+                    <details>
+                        <summary>{q}</summary>
+                        <p>{a}</p>
+                    </details>
+                ))}
+            </div>
+            <p class="lp-faq-more">For a full stay, see also our <a href="/en/kite-camp-mozambique/">kite camp</a> and <a href="/en/services-prices-bilene-kitesurf-mozambique/">all our prices</a>.</p>
+        </section>
+
+        <!-- ─── CTA FINAL ────────────────────────────────────── -->
+        <section class="lp-final">
+            <h2>A gift that smells of sunshine and warm water</h2>
+            <div class="lp-cta lp-cta--centre">
+                <WhatsApp page="gift" lang="en" label="Order on WhatsApp" />
+            </div>
+            <div class="lp-form-card" id="lp-contact">
+                <p class="lp-form-note">Or write to us here: tell us which voucher, and who it is for.</p>
+                <iframe
+                    id="bkc-enquiry"
+                    data-page-key="gift"
+                    title="Bilene Kite Center contact form"
+                    src={enquiryFormUrl('en')}
+                    style="width:100%;border:0;display:block;height:560px"
+                    loading="lazy"></iframe>
+            </div>
+            <p class="lp-sortie">
+                Want to see more? <a href="/en/the-kitesurf-spot-in-bilene-mozambique/">Discover the spot</a>
+            </p>
+        </section>
+
+    </main>
+
+    <WhatsApp page="gift" lang="en" variant="bubble" />
+    <Footer />
+</body>
+</html>

@@ -60,6 +60,12 @@ const MESSAGES = {
     de: 'Hallo! Ich komme von eurer Kitecamp-Seite: Habt ihr diesen Winter noch Plätze frei?',
     pl: 'Dzień dobry! Piszę z Waszej strony o obozie kite – czy są jeszcze wolne miejsca tej zimy?',
   },
+  // Page bon cadeau (04/12/2026).
+  gift: {
+    fr: 'Bonjour ! Je viens de votre page bon cadeau, je voudrais offrir un bon.',
+    en: 'Hello! I’m coming from your gift voucher page, I’d like to give a voucher.',
+    es: '¡Hola! Vengo de vuestra página de bono regalo, me gustaría regalar un bono.',
+  },
   home: DEFAULT,
   ambassador: {
     fr: 'Bonjour ! Je suis intéressé(e) par le Programme Ambassadeurs de Bilene Kite Center.',

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bon cadeau BKC — générateur</title>
+<!--
+  Générateur de bon cadeau Bilene Kite Center (04/12/2026).
+  Ouvrir ce fichier dans Chrome (double-clic), remplir à gauche,
+  puis « Imprimer / PDF » → Destination « Enregistrer au format PDF ».
+  Rien n'est envoyé nulle part : tout reste dans le navigateur.
+  Les prix doivent rester alignés sur la page /fr/offrir-un-sejour-kite-bon-cadeau/.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root { --ocean:#0b6bcb; --dark:#0f1d2b; --muted:#5d6b78; --sand:#f5f2ec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:Inter, system-ui, sans-serif; background:#e9edf1; color:var(--dark); display:flex; gap:24px; padding:24px; align-items:flex-start; }
+  .form { width:320px; flex-shrink:0; background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 12px rgba(0,0,0,.08); }
+  .form h1 { font-size:18px; margin:0 0 12px; }
+  .form label { display:block; font-size:12px; font-weight:600; margin:12px 0 4px; color:var(--muted); }
+  .form input, .form select, .form textarea { width:100%; padding:8px; border:1px solid #cfd6dd; border-radius:6px; font:inherit; font-size:14px; }
+  .form textarea { height:60px; resize:vertical; }
+  .form button { margin-top:18px; width:100%; padding:12px; border:0; border-radius:8px; background:var(--ocean); color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
+  .form small { display:block; margin-top:8px; color:var(--muted); font-size:11px; line-height:1.4; }
+  .row { display:flex; gap:8px; } .row > div { flex:1; }
+
+  /* ── Le bon : A4 paysage ── */
+  .bon { width:297mm; height:210mm; background:var(--sand); display:flex; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,.15); }
+  .bon-photo { width:42%; background:url('../../public/images/1-spot/2.webp') center/cover; position:relative; }
+  .bon-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(0,0,0,.45)); }
+  .bon-photo span { position:absolute; left:14mm; bottom:12mm; z-index:1; color:#fff; font-size:11pt; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+  .bon-texte { flex:1; padding:16mm 18mm; display:flex; flex-direction:column; }
+  .bon-logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:11pt; color:var(--ocean); letter-spacing:.06em; text-transform:uppercase; }
+  .bon-logo img { height:14mm; }
+  .bon-titre { font-family:Anton, sans-serif; font-size:40pt; line-height:1; margin:10mm 0 4mm; letter-spacing:.01em; }
+  .bon-pour { font-size:13pt; color:var(--muted); margin:0; }
+  .bon-pour b { color:var(--dark); font-size:20pt; display:block; margin-top:2mm; }
+  .bon-de { font-size:11pt; color:var(--muted); margin:3mm 0 0; }
+  .bon-message { font-style:italic; font-size:12pt; margin:6mm 0 0; padding-left:4mm; border-left:3px solid var(--ocean); white-space:pre-line; }
+  .bon-offre { margin-top:auto; background:#fff; border-radius:4mm; padding:6mm 7mm; display:flex; justify-content:space-between; align-items:center; gap:6mm; }
+  .bon-offre-nom { font-weight:700; font-size:14pt; }
+  .bon-offre-detail { font-size:10pt; color:var(--muted); margin-top:1mm; }
+  .bon-offre-prix { font-family:Anton, sans-serif; font-size:30pt; color:var(--ocean); white-space:nowrap; }
+  .bon-infos { display:flex; justify-content:space-between; font-size:9pt; color:var(--muted); margin-top:5mm; gap:6mm; }
+  .bon-infos b { color:var(--dark); }
+  #vNum { white-space:nowrap; }
+
+  @media print {
+    @page { size:A4 landscape; margin:0; }
+    body { background:none; padding:0; display:block; }
+    .form { display:none; }
+    .bon { box-shadow:none; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="form">
+  <h1>🎁 Bon cadeau BKC</h1>
+  <label for="langue">Langue du bon</label>
+  <select id="langue"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select>
+
+  <label for="pour">Pour (bénéficiaire)</label>
+  <input id="pour" value="Prénom Nom">
+  <label for="de">De la part de</label>
+  <input id="de" value="">
+  <label for="message">Petit mot (facultatif)</label>
+  <textarea id="message"></textarea>
+
+  <label for="offre">Bon</label>
+  <select id="offre">
+    <option value="bapteme-g">Baptême 2 h — groupe — 90 €</option>
+    <option value="bapteme-p">Baptême 2 h — privé — 120 €</option>
+    <option value="bords-g">Premiers bords 4 h — groupe — 172 €</option>
+    <option value="bords-p">Premiers bords 4 h — privé — 220 €</option>
+    <option value="semaine-d">La semaine — chambre à deux — 645 €</option>
+    <option value="semaine-s">La semaine — chambre seule — 820 €</option>
+    <option value="libre">Montant libre</option>
+  </select>
+  <div id="libreBox" hidden>
+    <label for="montant">Montant (€)</label>
+    <input id="montant" type="number" min="10" step="10" value="100">
+  </div>
+
+  <div class="row">
+    <div><label for="numero">N° du bon</label><input id="numero"></div>
+    <div><label for="emis">Émis le</label><input id="emis" type="date"></div>
+  </div>
+  <small>Valable 12 mois à partir de la date d'émission (calculé tout seul). Pense à noter le n° dans l'app quand le paiement est reçu.</small>
+
+  <button onclick="window.print()">Imprimer / PDF</button>
+  <small>Dans la fenêtre d'impression : Destination « Enregistrer au format PDF », Mise en page « Paysage », et coche « Graphiques d'arrière-plan ».</small>
+</div>
+
+<div class="bon">
+  <div class="bon-photo"><span>Bilene · Mozambique</span></div>
+  <div class="bon-texte">
+    <div class="bon-logo"><img src="../../public/images/logomini.webp" alt="">Bilene Kite Center</div>
+    <div class="bon-titre" id="vTitre"></div>
+    <p class="bon-pour"><span id="vPourLabel"></span><b id="vPour"></b></p>
+    <p class="bon-de" id="vDe"></p>
+    <p class="bon-message" id="vMessage"></p>
+    <div class="bon-offre">
+      <div><div class="bon-offre-nom" id="vOffre"></div><div class="bon-offre-detail" id="vDetail"></div></div>
+      <div class="bon-offre-prix" id="vPrix"></div>
+    </div>
+    <div class="bon-infos">
+      <span id="vValide"></span>
+      <span id="vResa"></span>
+      <span id="vNum"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const T = {
+  fr: { titre:'Bon cadeau', pour:'Pour', de:'De la part de ', valide:'Valable jusqu’au ', num:'N° ',
+        resa:'Réservez vos dates : WhatsApp +258 87 006 2521 · bilenekite.com',
+        saison:'Saison de mi-septembre à mi-mars (fermé du 17/12 au 06/01)',
+        offres:{ bapteme:['Baptême de kitesurf','2 h de cours, tout le matériel fourni'], bords:['Les premiers bords','4 h de cours, tout le matériel fourni'],
+                 semaine:['La semaine kite','10 h de cours en groupe, 7 nuits, transferts aéroport, 5 h de SUP'], libre:['Bon d’une valeur de','Cours, location, coaching, logement, activités'] },
+        g:'en petit groupe', p:'en cours privé', d:'chambre partagée à deux', s:'chambre seule', locale:'fr-FR' },
+  en: { titre:'Gift voucher', pour:'For', de:'From ', valide:'Valid until ', num:'No. ',
+        resa:'Book your dates: WhatsApp +258 87 006 2521 · bilenekite.com',
+        saison:'Season from mid-September to mid-March (closed 17 Dec – 6 Jan)',
+        offres:{ bapteme:['Kitesurf taster','2 h lesson, all gear included'], bords:['First rides','4 h of lessons, all gear included'],
+                 semaine:['The full kite week','10 h of group lessons, 7 nights, airport transfers, 5 h of SUP'], libre:['Voucher worth','Lessons, rental, coaching, accommodation, activities'] },
+        g:'small group', p:'private lessons', d:'shared room', s:'own room', locale:'en-GB' },
+  es: { titre:'Bono regalo', pour:'Para', de:'De parte de ', valide:'Válido hasta el ', num:'N.º ',
+        resa:'Reserva tus fechas: WhatsApp +258 87 006 2521 · bilenekite.com',
+        saison:'Temporada de mediados de septiembre a mediados de marzo (cerrado del 17/12 al 06/01)',
+        offres:{ bapteme:['Bautismo de kitesurf','2 h de clase, todo el material incluido'], bords:['Los primeros bordos','4 h de clases, todo el material incluido'],
+                 semaine:['La semana de kite','10 h de clases en grupo, 7 noches, traslados, 5 h de SUP'], libre:['Bono por un valor de','Clases, alquiler, coaching, alojamiento, actividades'] },
+        g:'en grupo reducido', p:'en clases privadas', d:'habitación compartida', s:'habitación individual', locale:'es-ES' },
+};
+const PRIX = { 'bapteme-g':90, 'bapteme-p':120, 'bords-g':172, 'bords-p':220, 'semaine-d':645, 'semaine-s':820 };
+const $ = (id) => document.getElementById(id);
+
+// Valeurs par défaut : date du jour, numéro BKC-AAAAMMJJ-HHMM (unique et lisible).
+const now = new Date();
+$('emis').value = now.toISOString().slice(0,10);
+$('numero').value = 'BKC-' + now.toISOString().slice(0,10).replace(/-/g,'') + '-' + String(now.getHours()).padStart(2,'0') + String(now.getMinutes()).padStart(2,'0');
+
+function render() {
+  const t = T[$('langue').value];
+  const offre = $('offre').value;
+  const [famille, variante] = offre.split('-');
+  $('libreBox').hidden = offre !== 'libre';
+  const [nom, detail] = t.offres[famille];
+  const montant = offre === 'libre' ? Number($('montant').value || 0) : PRIX[offre];
+  const precision = { g:t.g, p:t.p, d:t.d, s:t.s }[variante];
+
+  $('vTitre').textContent = t.titre;
+  $('vPourLabel').textContent = t.pour;
+  $('vPour').textContent = $('pour').value;
+  $('vDe').textContent = $('de').value ? t.de + $('de').value : '';
+  $('vMessage').textContent = $('message').value;
+  $('vMessage').style.display = $('message').value ? '' : 'none';
+  $('vOffre').textContent = nom;
+  $('vDetail').textContent = detail + (precision ? ' · ' + precision : '');
+  $('vPrix').textContent = new Intl.NumberFormat(t.locale, { style:'currency', currency:'EUR', maximumFractionDigits:0 }).format(montant);
+
+  const emis = new Date($('emis').value || now);
+  const fin = new Date(emis); fin.setFullYear(fin.getFullYear() + 1);
+  $('vValide').innerHTML = t.valide + '<b>' + fin.toLocaleDateString(t.locale, { day:'numeric', month:'long', year:'numeric' }) + '</b><br>' + t.saison;
+  $('vResa').textContent = t.resa;
+  $('vNum').innerHTML = t.num + '<b>' + $('numero').value + '</b>';
+  document.documentElement.lang = $('langue').value;
+}
+document.querySelectorAll('.form input, .form select, .form textarea').forEach((el) => el.addEventListener('input', render));
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+---
+// ============================================================================
+//  BONO REGALO — page SEO (indexee), cle "gift" dans src/i18n/pages.js
+// ----------------------------------------------------------------------------
+//  Version espagnole de /fr/offrir-un-sejour-kite-bon-cadeau/ : voir les
+//  decisions dans l'en-tete de la page FR. Tarifs a garder identiques.
+//  Pas de pub ES (decision 04/12/2026 : pubs FR + EN), page la pour la regle
+//  multilingue du site. Relecture par Teresa bienvenue.
+// ============================================================================
+import MenuES from '../../components/MenuES.astro';
+import Footer from '../../components/Footer.astro';
+import Analytics from '../../components/Analytics.astro';
+import Seo from '../../components/Seo.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
+import Reviews from '../../components/Reviews.astro';
+import { businessJsonLd, faqJsonLd } from '../../i18n/jsonld.js';
+import { enquiryFormUrl } from '../../i18n/enquiryForm.js';
+import '../../sass/general.scss';
+
+const bons = [
+  { nom: 'El bautismo', pour: 'Para descubrir el kite', prix: '90 €', detail: 'en grupo reducido · 120 € en clase privada',
+    inclus: ['2 h de clase con un monitor titulado', 'Todo el material incluido', 'En un metro de agua cálida, sin olas'] },
+  { nom: 'Los primeros bordos', pour: 'Para empezar de verdad', prix: '172 €', detail: 'en grupo reducido · 220 € en clases privadas', phare: true,
+    inclus: ['4 h de clases con un monitor titulado', 'Todo el material incluido', 'Monitor por radio en el agua'] },
+  { nom: 'La semana', pour: 'Para aprender al sol', prix: '645 €', detail: 'por persona, habitación compartida · 820 € habitación individual',
+    inclus: ['10 h de clases en grupo reducido', 'Traslados al aeropuerto incluidos', '7 noches a dos pasos del spot', '5 h de alquiler de SUP'] },
+];
+
+const faqItems = [
+  { q: `¿Cuánto tiempo es válido el bono?`, a: `12 meses desde la fecha de compra. El centro abre de mediados de septiembre a mediados de marzo, y cierra en las fiestas, del 17 de diciembre al 6 de enero.` },
+  { q: `¿Cómo pago?`, a: `Por transferencia bancaria: te enviamos nuestros datos por WhatsApp o por email. Si ya estás en Bilene, también puedes pagar en efectivo en el centro.` },
+  { q: `¿Cómo recibo el bono?`, a: `En PDF, a nombre de la persona a quien se lo regalas, por email o WhatsApp, en cuanto recibimos el pago. Puedes imprimirlo o reenviarlo tal cual.` },
+  { q: `¿Los vuelos están incluidos?`, a: `No, ningún bono incluye los vuelos. La semana incluye los traslados desde el aeropuerto de Maputo, el alojamiento y las clases; las comidas van aparte.` },
+  { q: `Nunca ha hecho kite, ¿es adecuado?`, a: `Sí, es lo ideal: la laguna tiene un metro de profundidad, el agua está caliente y no hay olas ni corrientes. El bautismo y los primeros bordos están pensados para eso.` },
+  { q: `¿Y si quiere quedarse más tiempo?`, a: `El importe del bono se descuenta de su estancia: solo paga la diferencia por lo que añada.` },
+];
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+    <Seo
+        page="gift"
+        lang="es"
+        title="Bono regalo de kitesurf: regala kite al sol en Mozambique | Bilene"
+        description="Regala un bautismo de kite, 4 h de clases o una semana en la laguna de Bilene, en Mozambique. Bono regalo en PDF a su nombre, válido 12 meses. Desde 90 €, o el importe que elijas."
+        image="/images/3-school/2.webp">
+        <script type="application/ld+json" set:html={JSON.stringify(businessJsonLd('es'))} />
+        <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqItems))} />
+    </Seo>
+    <Analytics />
+</head>
+<body class="lp">
+
+    <MenuES page="gift" />
+
+    <main>
+
+        <!-- ─── HERO ─────────────────────────────────────────── -->
+        <section class="lp-hero">
+            <video src="/images/miniHD-web.mp4" autoplay loop muted playsinline poster="/images/1-spot/9.webp">
+                Navegador incompatible
+            </video>
+            <div class="lp-hero-texte">
+                <span class="lp-badge-saison">Bono en PDF, al momento</span>
+                <p class="lp-eyebrow">Bono regalo · Laguna de Bilene, Mozambique</p>
+                <h1>Regala kite al sol</h1>
+                <p class="lp-accroche">
+                    Un bautismo, clases o una semana entera en una laguna de agua cálida, sin olas ni multitudes.
+                    <strong>Un bono a su nombre, válido 12 meses.</strong>
+                </p>
+                <div class="lp-cta">
+                    <WhatsApp page="gift" lang="es" label="Pedir un bono por WhatsApp" />
+                    <a class="lp-btn-second" href="#lp-contact">Pedir por mensaje</a>
+                </div>
+                <p class="lp-cta-note">Te responde una persona de verdad.</p>
+            </div>
+        </section>
+
+        <!-- ─── LES BONS ─────────────────────────────────────── -->
+        <section class="lp-formules">
+            <h2>Elige el bono</h2>
+            <p class="lp-formules-note">
+                Los mismos precios que en el centro, sin recargo. El bono es válido 12 meses.
+            </p>
+            <div class="lp-packs">
+                {bons.map((b) => (
+                    <div class={b.phare ? 'lp-pack lp-pack--phare' : 'lp-pack'}>
+                        {b.phare && <span class="lp-pack-tag">El más regalado</span>}
+                        <h3>{b.nom}</h3>
+                        <p class="lp-pack-pour">{b.pour}</p>
+                        <ul>
+                            {b.inclus.map((item) => <li>{item}</li>)}
+                        </ul>
+                        <p class="lp-pack-prix">
+                            {b.prix}
+                            <small>{b.detail}</small>
+                        </p>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <!-- ─── MONTANT LIBRE ────────────────────────────────── -->
+        <section class="lp-bloc">
+            <div class="lp-bloc-texte">
+                <h2>O el importe que elijas</h2>
+                <p>
+                    50 €, 100 €, 300 €… Tú eliges el importe, y la persona lo usa como quiera:
+                    clases, alquiler de material, coaching, alojamiento, una salida en SUP.
+                    <strong>Lo más fácil cuando no sabes qué elegir.</strong>
+                </p>
+                <div class="lp-cta">
+                    <WhatsApp page="gift" lang="es" label="Regalar un importe libre" />
+                </div>
+            </div>
+            <div class="lp-bloc-images">
+                <img src="/images/3-school/2.webp" alt="Clase de kite en el agua poco profunda de la laguna de Bilene" loading="lazy">
+                <img src="/images/1-spot/2.webp" alt="La laguna turquesa de Bilene, desierta" loading="lazy">
+            </div>
+        </section>
+
+        <!-- ─── COMMENT ÇA MARCHE ────────────────────────────── -->
+        <section class="lp-inclus">
+            <h2>Cómo funciona</h2>
+            <div class="lp-inclus-grid">
+                <div>
+                    <h3>1. Eliges</h3>
+                    <p>Escríbenos por WhatsApp o por mensaje: qué bono, y el nombre de la persona.</p>
+                </div>
+                <div>
+                    <h3>2. Pagas</h3>
+                    <p>Por transferencia bancaria. Si estás en Bilene, en efectivo en el centro.</p>
+                </div>
+                <div>
+                    <h3>3. Recibes el bono</h3>
+                    <p>Un PDF a su nombre, por email o WhatsApp. Para imprimir o meter en una tarjeta.</p>
+                </div>
+                <div>
+                    <h3>4. Elige sus fechas</h3>
+                    <p>De mediados de septiembre a mediados de marzo, dentro de los 12 meses. Nos escribe y lo organizamos todo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── AVIS ─────────────────────────────────────────── -->
+        <Reviews lang="es" />
+
+        <!-- ─── QUESTIONS ────────────────────────────────────── -->
+        <section class="lp-faq">
+            <h2>Tus preguntas</h2>
+            <div class="lp-faq-list">
+                {faqItems.map(({ q, a }) => (
+                    <details>
+                        <summary>{q}</summary>
+                        <p>{a}</p>
+                    </details>
+                ))}
+            </div>
+            <p class="lp-faq-more">Para una estancia completa, mira también nuestro <a href="/es/kite-camp-mozambique/">kite camp</a> y <a href="/es/services-precios-bilene-kitesurf-mozambique/">todos nuestros precios</a>.</p>
+        </section>
+
+        <!-- ─── CTA FINAL ────────────────────────────────────── -->
+        <section class="lp-final">
+            <h2>Un regalo que huele a sol y a agua cálida</h2>
+            <div class="lp-cta lp-cta--centre">
+                <WhatsApp page="gift" lang="es" label="Pedir por WhatsApp" />
+            </div>
+            <div class="lp-form-card" id="lp-contact">
+                <p class="lp-form-note">O escríbenos aquí: dinos qué bono, y para quién.</p>
+                <iframe
+                    id="bkc-enquiry"
+                    data-page-key="gift"
+                    title="Formulario de contacto del Bilene Kite Center"
+                    src={enquiryFormUrl('es')}
+                    style="width:100%;border:0;display:block;height:560px"
+                    loading="lazy"></iframe>
+            </div>
+            <p class="lp-sortie">
+                ¿Quieres ver más? <a href="/es/el-spot-de-kitesurf-en-bilene-mozambique/">Descubrir el spot</a>
+            </p>
+        </section>
+
+    </main>
+
+    <WhatsApp page="gift" lang="es" variant="bubble" />
+    <Footer />
+</body>
+</html>
