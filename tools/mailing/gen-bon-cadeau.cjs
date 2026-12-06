@@ -25,11 +25,11 @@ const {
 } = require('./lib.cjs');
 
 const PHOTO = {
-  hero:    BASE + 'cadeau-hero.jpg',
+  hero:    BASE + 'cadeau-hero-lagune.jpg',
   bapteme: BASE + 'cadeau-bapteme.jpg',
   bords:   BASE + 'cadeau-bords.jpg',
   semaine: BASE + 'cadeau-semaine.jpg',
-  soiree:  BASE + 'cadeau-soiree.jpg',
+  soiree:  BASE + 'cadeau-lagune.jpg',
 };
 
 function utm(url, lang) {
@@ -146,7 +146,7 @@ function build(lang) {
   , NAVY);
 
   const hero = section(
-    image(PHOTO.hero, lang === 'fr' ? 'Kite sur la lagune de Bilene, vu du ciel' : 'Kitesurfing on the Bilene lagoon, from the air', { href: page }) +
+    image(PHOTO.hero, lang === 'fr' ? 'Kites sur la lagune turquoise de Bilene' : 'Kites on the turquoise Bilene lagoon', { href: page }) +
     text(eyebrow(c.eyebrow), { paddingTop: 36, paddingBottom: 12 }) +
     text(h(c.h1, { size: 36 }), { paddingTop: 0, paddingBottom: 16 }) +
     text(p(c.intro, { align: 'center', size: 18, color: MUTED, lh: 1.6 }), { paddingTop: 0, paddingBottom: 8 }) +
@@ -185,7 +185,7 @@ function build(lang) {
   , OCEAN);
 
   const back = section(
-    image(PHOTO.soiree, lang === 'fr' ? 'Soirée entre kiteurs à Bilene' : 'An evening with fellow kiters in Bilene', { width: 596, paddingX: 32, paddingTop: 40, radius: 8, paddingBottom: 28 }) +
+    image(PHOTO.soiree, lang === 'fr' ? 'La lagune de Bilene vue du ciel' : 'The Bilene lagoon from the air', { width: 596, paddingX: 32, paddingTop: 40, radius: 8, paddingBottom: 28 }) +
     text(eyebrow(c.backEyebrow, OCEAN, 'left'), { paddingTop: 0, paddingBottom: 10 }) +
     text(h(c.backH, { level: 2, align: 'left', size: 26 }), { paddingTop: 0, paddingBottom: 12 }) +
     text(p(c.backP, { align: 'left', color: MUTED }), { paddingTop: 0, paddingBottom: 10 }) +

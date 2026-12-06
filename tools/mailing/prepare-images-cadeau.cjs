@@ -17,13 +17,13 @@ const OUT = path.join(ROOT, 'public/images/mailing');
 
 const JOBS = {
   // affichée à 660px (hero)
-  'cadeau-hero.jpg':    { file: 'blog/fevrier/kite-chenal-drone.webp', w: 1200, h: 700 },
+  'cadeau-hero-lagune.jpg': { file: 'accueil/1.webp', w: 1200, h: 675 },
   // affichées à 190px dans les 3 colonnes : même format 4:3 pour aligner
   'cadeau-bapteme.jpg': { file: '3-school/2.webp', w: 400, h: 300 },
   'cadeau-bords.jpg':   { file: '3-school/8.webp', w: 400, h: 300 },
   'cadeau-semaine.jpg': { file: '1-spot/2.webp', w: 400, h: 300 },
-  // affichée à 596px
-  'cadeau-soiree.jpg':  { file: '12-restaurants/groupe-soiree.webp', w: 1192, h: 700 },
+  // affichée à 596px (vue aérienne, personne : pas de visages)
+  'cadeau-lagune.jpg':  { file: '1-spot/10.webp', w: 1192, h: 700 },
 };
 
 (async () => {
