@@ -12,6 +12,8 @@ import { GOOGLE_RATING, GOOGLE_COUNT } from './reviews.js';
 // Profils officiels du centre (preuve sociale hors-site, lue par Google et les IA).
 const SAMEAS = [
   'https://www.facebook.com/profile.php?id=100063467443392',
+  'https://www.instagram.com/bilene_kite_center_bkc/',
+  'https://www.tiktok.com/@bilene_kite',
   'https://www.tripadvisor.com/Attraction_Review-g1597322-d15360648-Reviews-Bilene_Kite_Center-Bilene_Gaza_Province.html',
   'https://maps.google.com/?cid=16956463275848852616',
 ];
